@@ -8,3 +8,6 @@ Release checks: inspect at 360, 390, 768, 1024, 1440px; keyboard and screen read
 
 ## Revision 2: precision minimalism
 User requested modern white / graphite / metallic black, then total minimalism. Replaces warm palette with monochrome, high-contrast oversized typography, clear space and edge-to-edge original Lina artwork within the content width. Projects and existing interactive demonstrations remain. Metallic finish is suggested by cool neutral tones, not literal marble textures or heavy gradients. No new dependencies. Preview requires real browser QA before release.
+
+## Revision 3: Obsidian
+Approved direction: black marble, brushed silver, subtle 3D framing, menu-first navigation, short benefits and direct service links. Reuses original Lina image and inline logo path; no generated human/panther substitute. Marble is a local decorative SVG; no dependencies, external tracking or WebGL. Preserves existing demos and content. Browser QA still required before release. 
