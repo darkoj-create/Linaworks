@@ -17,3 +17,6 @@ Four direct service entrances, three compact project previews, one trust strip, 
 
 ## Revision 5: interactive analytics cockpit
 Synthetic demand/capacity model, 7–90 days, 1×/10×/100× volume, three channel options, four scenarios, 60–140% staffing. Animated KPIs and SVG chart, day scrubber, backlog view, computed insights, export CSV. Starting queue zero; no live AI or real client data. Tested 432 parameter combinations in the model before committing; browser interaction and performance not yet verified.
+
+## Revision 6: Spatial Intelligence
+Default orthographic 3D chart with three depth lanes (incoming, closed, end-of-day queue), shared vertical count axis, adjustable viewing angle, timeline playback, daily selection and commentary, baseline comparison. Existing flat flow and backlog charts remain. Geometry tested across 24 combinations of period, viewing angle and scale. Playback moves day selection, not whole-period KPI totals. Motion-reduction respected. No WebGL, external assets or live AI. Browser QA still required.
