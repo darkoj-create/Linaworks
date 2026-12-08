@@ -1,2 +1,43 @@
-/* Lina at Work. One 5.7 KB local sprite, no generated logos. */
-.lina-role-picture{display:block;aspect-ratio:4/3;background-image:url('/assets/lina-role-thumbnails.webp');background-repeat:no-repeat;background-size:300% 100%;background-color:#1b1721;border-radius:4px;overflow:hidden}.role-reporting{background-position:0 50%}.role-security{background-position:50% 50%}.role-android{background-position:100% 50%}.lina-stage .lina-role-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:510px;margin-left:auto;margin-top:3px;text-align:left}.lina-stage .lina-role-link{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 5px;padding:6px;min-width:0;border:1px solid #6b6576;border-radius:6px;color:#f5f2f8;background:#18161be8;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}.lina-stage .lina-role-link:hover{background:#33303a;border-color:#c5b4db;transform:translateY(-2px)}.lina-role-link:focus-visible{outline:2px solid #e6d7f6;outline-offset:3px}.lina-role-link .lina-role-picture{grid-column:1/-1;width:100%;height:auto;max-height:70px;aspect-ratio:4/3;background-size:300% 100%;border:1px solid #605768}.lina-role-text{min-width:0;display:grid;gap:2px}.lina-role-text strong{font:650 12px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}.lina-stage .lina-role-text small{margin:0;color:#d0c7d7;font:400 9px/1.2 system-ui,sans-serif}.lina-role-arrow{align-self:center;color:#ddd2eb;font-size:12px}.lina-stage .lina-role-disclaimer{margin-top:5px;font-size:10px;color:#d0c7d7}.intro .lina-role-intro{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:clamp(16px,4vw,48px)}.lina-role-copy{min-width:0}.lina-role-feature{margin:0;display:grid;gap:8px;align-self:center;padding:0;max-width:220px}.lina-role-feature .lina-role-picture{width:160px;aspect-ratio:4/3;border:1px solid #76707f;box-shadow:0 12px 30px #0005}.lina-role-feature figcaption{display:grid;gap:3px;font-size:11px;color:#d1c9da;line-height:1.4}.lina-role-feature figcaption strong{font-size:14px;color:#f4eef9}.lina-role-feature figcaption span{font-size:10px;max-width:24ch}@media(min-width:850px){.lina-stage .lina-role-link{grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.lina-role-link .lina-role-picture{grid-column:1;width:64px;max-height:none;aspect-ratio:4/3}.lina-role-link .lina-role-arrow{grid-column:3}}@media(max-width:849px){.lina-stage .lina-role-nav{margin-left:0;max-width:350px}.lina-role-link .lina-role-picture{max-height:55px;max-width:74px}.lina-stage .lina-role-text small{font-size:9px}}@media(max-width:650px){.intro .lina-role-intro{grid-template-columns:minmax(0,1fr);gap:12px}.lina-role-feature{grid-template-columns:96px minmax(0,1fr);align-items:center;max-width:none}.lina-role-feature .lina-role-picture{width:96px}.lina-role-feature figcaption span{max-width:none}.lina-stage .lina-role-link{min-height:44px}}@media(prefers-reduced-motion:reduce){.lina-stage .lina-role-link{transition:none}.lina-stage .lina-role-link:hover{transform:none}}
+/* LinaWorks / natural brand landscape + service-specific product workbenches.
+   Existing panoramic brand art; no repeated persona thumbnails or generated marks. */
+.intro .lina-landscape-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;isolation:isolate;min-height:390px;padding-block:38px 28px;overflow:hidden}
+.lina-landscape-hero .intro-copy{position:relative;z-index:2;max-width:610px;padding-block:8px;align-self:center}
+.lina-landscape-hero .intro-copy h1{max-width:16ch}
+.lina-landscape{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.lina-landscape img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:72% 48%;filter:saturate(.88);mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 100%)}
+.lina-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e10 0%,#0d0e10f0 30%,#0d0e10af 47%,#0d0e1020 70%,#0d0e1000 88%),linear-gradient(0deg,#0d0e10 0%,transparent 24%,transparent 80%,#0d0e1050 100%);pointer-events:none}
+.lina-landscape-hero .lina-landscape-credit{position:absolute;right:var(--gutter,20px);bottom:6px;z-index:1;max-width:35%;font-size:11px;color:#e3e1e3;margin:0;text-align:right;text-shadow:0 2px 6px #000}
+.lina-guide-inline{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}
+.lina-guide-action{font:650 13px/1.5 system-ui,sans-serif;min-height:44px;background:transparent;color:#e6e2eb;border:0;border-bottom:1px solid #8e8797;cursor:pointer;padding:7px 0}
+.lina-guide-action:hover{color:white;border-color:white}
+.lina-guide-inline>span{font-size:11px;color:#b9b8bf}
+.lina-guide-action:focus-visible{outline:2px solid #d5deff;outline-offset:3px}
+.intro .lina-expertise-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(22px,5vw,60px)}
+.lina-expertise-copy{min-width:0}
+.lina-workbench{border:1px solid #5e626d;border-radius:10px;overflow:hidden;min-width:0;background:linear-gradient(140deg,#252830,#121418);box-shadow:0 14px 35px #0004;color:#edf0f5;font:14px/1.5 system-ui,sans-serif}
+.workbench-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #4f535e;padding:12px 16px;color:#bdc3cf;font-size:10px;letter-spacing:.07em}
+.workbench-label{font-weight:700;color:#ece9f4}
+.workbench-content{padding:18px 20px}
+.workbench-kicker{display:block;color:#e5e3eb;font-size:15px;font-weight:650;letter-spacing:-.02em}
+.workbench-chart{margin-top:13px;width:100%;overflow:hidden}
+.workbench-chart svg{width:100%;height:auto;display:block}
+.workbench-legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px;color:#d0d5df;font-size:11px}
+.workbench-legend span{display:inline-flex;align-items:center;gap:6px}
+.workbench-legend i{width:14px;height:2px;background:#ded0fc;display:inline-block}
+.workbench-legend span:nth-child(2) i{background:#9faab8}
+.lina-workbench p{font-size:13px;color:#bdc3ce;margin:10px 0}
+.lina-workbench a{display:inline-flex;align-items:center;min-height:44px;color:#eee9f9;text-decoration:underline;text-underline-offset:5px;font-weight:650;font-size:13px}
+.workbench-record{padding:12px;background:#13151a;border:1px solid #555965;border-radius:5px;margin-top:12px}
+.workbench-record small{display:block;color:#b6bccb;font-size:10px;letter-spacing:.06em;margin-bottom:6px}
+.workbench-record code{display:block;white-space:normal;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,Consolas,monospace;color:#f0f1f5}
+.workbench-transform{display:flex;align-items:center;gap:8px;color:#c5c6cf;font-size:11px;margin:9px 0}
+.workbench-transform span{font-size:18px;color:#ded0fc}
+.workbench-record.protected{border-color:#858091;background:#24242e;margin-top:0}
+.android-workbench-body{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:18px;padding:18px;align-items:center}
+.workbench-device{min-width:0;max-width:155px;border:4px solid #7d818b;border-radius:15px;background:#13151a;overflow:hidden;box-shadow:0 10px 22px #0006;transform:rotate(-3deg)}
+.workbench-device img{width:100%;height:auto;display:block}
+.android-workbench-copy{min-width:0}
+.android-workbench-copy strong{display:block;font-size:clamp(18px,2.1vw,27px);line-height:1.15;letter-spacing:-.035em;margin-top:8px;color:#f4f3f6}
+@media(min-width:850px){.intro .lina-landscape-hero{min-height:430px}.lina-landscape-hero .intro-copy{max-width:52%}.lina-landscape img{object-position:center 50%}}
+@media(max-width:849px){.intro .lina-landscape-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:22px 10px;gap:0;overflow:visible}.lina-landscape-hero .intro-copy{max-width:none;order:0;padding-block:0}.lina-landscape{position:relative;order:1;inset:auto;min-height:0;aspect-ratio:16/8.4;margin:0 calc(-1 * var(--gutter,20px));z-index:0}.lina-landscape img{object-position:72% center;mask-image:none;-webkit-mask-image:none}.lina-landscape::after{background:linear-gradient(180deg,#0d0e10 0%,#0d0e1000 25%,#0d0e1000 76%,#0d0e10 100%),linear-gradient(90deg,#0d0e104d,transparent 30%)}.lina-landscape-hero .lina-landscape-credit{position:relative;order:2;right:auto;bottom:auto;max-width:none;text-align:right;margin-top:-22px;margin-bottom:8px}.lina-guide-inline{margin-top:7px}}
+@media(max-width:750px){.intro .lina-expertise-intro{grid-template-columns:minmax(0,1fr);gap:18px}.lina-workbench{max-width:560px}.workbench-content{padding:14px}.workbench-top{padding:10px 12px}.android-workbench-body{padding:14px;gap:13px}}

@@ -40,3 +40,6 @@ Restore original full Lina photograph. Blend into Obsidian hero using responsive
 
 ## Revision 12: Lina at Work
 Three AI illustration thumbnails cropped from the owner-approved Lina role concepts (Reporting, Security and Android), eliminating the generated wordmarks and unsupported marketing assertions. The original hero photo and official existing brand mark remain unchanged. The illustrations are clearly marked; actual project screenshots and security evidence remain separate. Bilingual role navigation goes directly to existing relevant expertise pages. No external image service or tracking.
+
+## Revision 13: naturally integrated brand landscape
+Replace the separate hero photo panel and duplicate role thumbnails with one full-width landscape composition. Move the Lina guide action into the main content flow. Expertise pages use relevant product workbenches: explicitly illustrative reporting chart, synthetic minimisation example and a real existing SOV Android screenshot. No repeated faces, invented marks or unsupported security claims. Retain the existing brand asset; do not pretend newly generated role photographs have been created.
