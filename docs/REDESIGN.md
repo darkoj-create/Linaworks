@@ -31,3 +31,6 @@ Shared refinements stylesheet themes legacy portfolio/contact/solutions pages; t
 
 ## Revision 9: privacy engineering
 Bilingual expandable controls, synthetic masking example, explicit Agentforce limitations, EU/EEA residency as a verified project requirement rather than a blanket guarantee. Four additional local knowledge entries. No new data processing or paid services. Evidence status remains project-specific.
+
+## Revision 10
+Integrated original Lina avatar as actionable concierge; six balanced business service areas; cross-industry professional experience; broader AI knowledge. No employer endorsement or internal figures. Fintech engagement exclusion preserved. Browser QA pending.
