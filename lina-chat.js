@@ -10,7 +10,7 @@
     topics:['Izvještaji i KPI','Salesforce i AI','Aplikacija po mjeri','Integracije sustava','Automatizacija'],
     label:'Opišite svoj problem', placeholder:'Primjer: svaki tjedan spajamo pet tablica…', send:'Nastavi',
     handoff:'Pripremi upit ↗', clear:'Novi razgovor', more:'Pogledaj primjer →',
-    local:'Opis ostaje u ovom pregledniku dok ga sami ne pošaljete e-poštom.',
+    local:'Razgovor je lokalan. Ne unosite osobne podatke klijenata, lozinke ni tajne.',
     free:'Za razgovor o vašem konkretnom opisu još trebam AI povezivanje. Mogu prenijeti vaš opis u kontaktni obrazac kako biste poslali upit. Ondje ga možete urediti prije slanja.',
     answers:[
       'Kad se izvještaji rade ručno, dobar početak je utvrditi izvore podataka, KPI-jeve i odluke koje izvještaj treba podržati. LinaWorks povezuje izvore podataka, automatizaciju i pregled rezultata prema potrebama organizacije. Koji izvještaj vašem timu oduzima najviše vremena?',
@@ -26,7 +26,7 @@
     topics:['Reporting & KPIs','Salesforce & AI','Custom application','System integrations','Automation'],
     label:'Describe your problem', placeholder:'For example: we merge five spreadsheets every week…', send:'Continue',
     handoff:'Prepare an inquiry ↗', clear:'New conversation', more:'See an example →',
-    local:'Your description stays in this browser until you choose to send it by email.',
+    local:'The chat is local. Do not enter customer personal data, passwords or secrets.',
     free:'I still need an AI connection to discuss your specific description. I can transfer it to the contact form for you to send. You can edit it there before sending.',
     answers:[
       'When reports are assembled manually, start with the data sources, KPIs and decisions the report should support. LinaWorks connects data sources, automation and reporting around the needs of each organisation. Which report takes your team the most time?',
@@ -39,7 +39,7 @@
   const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/lina-sunset-brand.jpg" alt="" width="1536" height="864"></span>';
   const host = document.createElement('div');
   host.className = 'lina-chat';
-  host.innerHTML = `<button type="button" id="lina-chat-launcher" aria-label="${t.ask}" aria-haspopup="dialog" aria-expanded="false" aria-controls="lina-chat-panel">${avatar}<span>${t.ask}<small>LinaWorks</small></span><span class="lina-launch-spark" aria-hidden="true">✦</span></button><section id="lina-chat-panel" role="dialog" aria-modal="true" aria-labelledby="lina-chat-title" hidden><header class="lina-chat-header">${avatar}<div><h2 id="lina-chat-title">${t.title}<span aria-hidden="true">✦</span></h2><p>${t.sub}</p></div><button type="button" class="lina-chat-close" aria-label="${t.close}">×</button></header><div class="lina-chat-disclosure"><span></span>${t.badge}</div><div class="lina-chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div><div class="lina-chat-topics"></div><div class="lina-chat-next"><a class="lina-chat-handoff" href="${prefix}/contact">${t.handoff}</a><button type="button" class="lina-chat-reset">${t.clear}</button></div><form class="lina-chat-form"><label for="lina-chat-input">${t.label}</label><div><textarea id="lina-chat-input" rows="2" maxlength="1500" placeholder="${t.placeholder}" required></textarea><button type="submit" aria-label="${t.send}">↑</button></div><p>${t.local}</p></form></section>`;
+  host.innerHTML = `<button type="button" id="lina-chat-launcher" aria-label="${t.ask}" aria-haspopup="dialog" aria-expanded="false" aria-controls="lina-chat-panel">${avatar}<span>${t.ask}<small>LinaWorks</small></span><span class="lina-launch-spark" aria-hidden="true">✦</span></button><section id="lina-chat-panel" role="dialog" aria-modal="true" aria-labelledby="lina-chat-title" hidden><header class="lina-chat-header">${avatar}<div><h2 id="lina-chat-title">${t.title}<span aria-hidden="true">✦</span></h2><p>${t.sub}</p></div><button type="button" class="lina-chat-close" aria-label="${t.close}">×</button></header><div class="lina-chat-disclosure"><span></span>${t.badge}</div><div class="lina-chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div><div class="lina-chat-topics"></div><div class="lina-chat-next"><a class="lina-chat-handoff" href="${prefix}/contact">${t.handoff}</a><button type="button" class="lina-chat-reset">${t.clear}</button></div><form class="lina-chat-form"><label for="lina-chat-input">${t.label}</label><div><textarea id="lina-chat-input" rows="2" maxlength="1500" placeholder="${t.placeholder}" required></textarea><button type="submit" aria-label="${t.send}">↑</button></div><p>${t.local} <a href="${prefix}/privacy" style="color:inherit;text-decoration:underline">${hr?'Privatnost':'Privacy'}</a></p></form></section>`;
   document.body.append(host);
   const launcher = host.querySelector('#lina-chat-launcher');
   const panel = host.querySelector('#lina-chat-panel');
@@ -90,14 +90,14 @@
     });
     host.querySelector('.lina-chat-topics').append(button);
   });
-  host.querySelector('.lina-chat-reset').addEventListener('click', reset);
+  host.querySelector('.lina-chat-reset').addEventListener('click', () => {try {sessionStorage.removeItem('linaworks-inquiry');} catch {} reset();});
   host.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();const text = input.value.trim();if (!text) return;
     description = text;message(text,'user');input.value = '';const q=text.toLowerCase();const rules=[/power bi|tableau|kpi|report|izvješt|izvjest|analitik|dashboard/,/salesforce|agentforce|apex|lwc|service cloud/,/aplikacij|application|android|portal|offline/,/integrac|integrat|webhook|\bapi\b|connect|povez|sinkron|sync/,/automat|ručno|rucno|manual|ponavlj|repetit/];const index=rules.findIndex(rule=>rule.test(q));if(index>=0){service=['reporting','ai','app','other','other'][index];handoff.href=prefix+'/contact?service='+service;message(t.answers[index],'assistant',prefix+'/'+['reporting','solutions#salesforce','sov-web','solutions','solutions'][index]);}else message(t.free);
   });
   handoff.addEventListener('click', () => {
     if (!description) return;
-    try {sessionStorage.setItem('linaworks-inquiry',JSON.stringify({description,service}));} catch { /* The direct contact route remains available. */ }
+    try {sessionStorage.setItem('linaworks-inquiry',JSON.stringify({description,service,createdAt:Date.now()}));} catch { /* The direct contact route remains available. */ }
   });
   reset();
 })();

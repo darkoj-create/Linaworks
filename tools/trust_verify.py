@@ -14,7 +14,7 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOMAIN = "https://www.lina-works.eu"
-PAGES = ("index.html", "hr/index.html", "trust.html", "hr/trust.html")
+PAGES = ("index.html", "hr/index.html", "trust.html", "hr/trust.html", "privacy.html", "hr/privacy.html", "contact.html", "hr/contact.html")
 
 class Page(HTMLParser):
     def __init__(self):
@@ -79,8 +79,18 @@ def source():
                 json.loads(body)
             elif not attrs.get("src") and body.strip():
                 js_check(body)
-    for path in ("trust.js", "lina-chat.js"):
+    for path in ("trust.js", "lina-chat.js", "contact.js"):
         js_check((ROOT / path).read_text(encoding="utf-8"))
+    for path in ("contact.html", "hr/contact.html"):
+        html = (ROOT / path).read_text(encoding="utf-8")
+        assert 'id="inquiry-controls" disabled' in html, "uninitialised form submission guard missing"
+        assert not re.search(r'id="(?:name|email)"[^>]*\brequired\b', html), "unnecessary mandatory contact data"
+    for path in ("privacy.html", "hr/privacy.html"):
+        html = (ROOT / path).read_text(encoding="utf-8")
+        assert "azop.hr" in html and "sessionStorage" in html and "hello@lina-works.eu" in html, "privacy notice baseline missing"
+    assert "fonts.googleapis.com" not in (ROOT / "studio.css").read_text(), "unsolicited font request"
+    trust = (ROOT / "trust.js").read_text()
+    assert "trigger.addEventListener('click'" in trust and not trust.strip().endswith("load()})();"), "external evidence request must be user-initiated"
     assert (ROOT / "llms.txt").read_text().startswith("# LinaWorks")
     sec = (ROOT / ".well-known/security.txt").read_text()
     assert "Contact: mailto:" in sec
@@ -91,12 +101,16 @@ def source():
 def fetch(path):
     req = urllib.request.Request(DOMAIN + path, headers={"User-Agent": "LinaWorks-Trust-Check/1.0"})
     with urllib.request.urlopen(req, timeout=15, context=ssl.create_default_context()) as r:
-        assert r.status == 200 and urlparse(r.url).scheme == "https" and urlparse(r.url).hostname == "www.lina-works.eu", "unexpected HTTP result"
+        final = urlparse(r.url)
+        assert r.status == 200, "unexpected HTTP status"
+        assert final.scheme == "https", "unexpected non-HTTPS result"
+        assert final.hostname in ("www.lina-works.eu", "lina-works.eu"), "unexpected redirect outside approved domain"
+        print("Verified host:", final.hostname, flush=True)
         return dict((k.lower(), v) for k, v in r.headers.items()), r.read(1000000).decode("utf-8", "replace")
 
 def live():
     failures = []
-    for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"overall\""), ("/hr/trust", "id=\"overall\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher")):
+    for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"overall\""), ("/hr/trust", "id=\"overall\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher"), ("/privacy", "sessionStorage"), ("/hr/privacy", "sessionStorage")):
         try:
             headers, body = fetch(path)
             assert marker in body, "expected public route content missing"
