@@ -11,3 +11,5 @@ Before distributing software:
 - Check Cyber Resilience Act scope, exemptions, manufacturer/importer/distributor roles and dates. For in-scope products, assess vulnerability reporting, component inventory/SBOM, secure development, vulnerability handling, support period, documentation and conformity requirements. No CE or conformity claim before applicable requirements met.
 - Identify applicable licensing/IP terms and client confidentiality. Evaluate accessibility and consumer protection obligations per use case.
 - Link security findings, approvals and release version in private project passport. No client data or vulnerabilities in public trust center.
+
+- Separate anonymisation from masking/pseudonymisation. Verify model inference geography, storage, logs, backups, subprocessors, training and retention terms. Agentforce native pattern/field masking is disabled for agents; verify pre-processing design and test leakage before release. Reference: https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5

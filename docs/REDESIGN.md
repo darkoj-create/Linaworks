@@ -28,3 +28,6 @@ Customer asks are mapped to specific deliverables: Agentforce, LWC, Apex, Flow, 
 
 ## Revision 8: common Obsidian surfaces and knowledge-backed guide
 Shared refinements stylesheet themes legacy portfolio/contact/solutions pages; trust stylesheet themes expertise and trust pages. The local chat retrieves 14 curated bilingual entries, recognizes multiple specialist technologies, links to relevant public service pages and has a fallback for unknown questions. No live LLM, external transfer or claim of partner/certified status. Tested 12 representative queries. Visual/browser QA outstanding.
+
+## Revision 9: privacy engineering
+Bilingual expandable controls, synthetic masking example, explicit Agentforce limitations, EU/EEA residency as a verified project requirement rather than a blanket guarantee. Four additional local knowledge entries. No new data processing or paid services. Evidence status remains project-specific.
