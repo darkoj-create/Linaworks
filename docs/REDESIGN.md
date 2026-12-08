@@ -20,3 +20,5 @@ Synthetic demand/capacity model, 7–90 days, 1×/10×/100× volume, three chann
 
 ## Revision 6: Spatial Intelligence
 Default orthographic 3D chart with three depth lanes (incoming, closed, end-of-day queue), shared vertical count axis, adjustable viewing angle, timeline playback, daily selection and commentary, baseline comparison. Existing flat flow and backlog charts remain. Geometry tested across 24 combinations of period, viewing angle and scale. Playback moves day selection, not whole-period KPI totals. Motion-reduction respected. No WebGL, external assets or live AI. Browser QA still required.
+
+Preview retry: requested after the Vercel build-rate limit reset. Application code unchanged.
