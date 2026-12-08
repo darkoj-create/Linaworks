@@ -1,0 +1,118 @@
+"""Non-invasive checks for the public LinaWorks marketing website."""
+import datetime
+import json
+import pathlib
+import re
+import ssl
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DOMAIN = "https://www.lina-works.eu"
+PAGES = ("index.html", "hr/index.html", "trust.html", "hr/trust.html")
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.scripts = []
+        self.script = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        ident = attrs.get("id")
+        if ident:
+            assert ident not in self.ids, "duplicate id"
+            self.ids.add(ident)
+        if tag == "script":
+            self.script = [attrs, ""]
+    def handle_data(self, data):
+        if self.script is not None:
+            self.script[1] += data
+    def handle_endtag(self, tag):
+        if tag == "script" and self.script is not None:
+            self.scripts.append(self.script)
+            self.script = None
+
+def js_check(text):
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        subprocess.run(["node", "--check", f.name], check=True)
+
+def headers_check(headers):
+    expected = {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "deny",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "access-control-allow-origin": DOMAIN,
+    }
+    for k, v in expected.items():
+        assert headers.get(k, "").lower() == v.lower(), "header check failed: " + k
+    hsts = re.search(r"max-age=(\d+)", headers.get("strict-transport-security", ""), re.I)
+    assert hsts and int(hsts.group(1)) >= 31536000, "HSTS check failed"
+    csp = headers.get("content-security-policy", "")
+    for value in ("object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'"):
+        assert value in csp, "CSP baseline check failed"
+    for value in ("camera=()", "microphone=()", "geolocation=()"):
+        assert value in headers.get("permissions-policy", ""), "Permissions Policy check failed"
+
+def source():
+    cfg = json.loads((ROOT / "vercel.json").read_text())
+    headers = next(x["headers"] for x in cfg["headers"] if x["source"] == "/(.*)")
+    headers_check({h["key"].lower(): h["value"] for h in headers})
+    for path in PAGES:
+        html = (ROOT / path).read_text(encoding="utf-8")
+        page = Page()
+        page.feed(html)
+        assert "/lina-chat.js" in html, "chat script missing"
+        if path.endswith("index.html"):
+            assert "/assets/lina-hero-friendly.webp" in html, "brand asset missing"
+            assert "int-period" in page.ids, "integration demo missing"
+            assert any(a.get("type") == "application/ld+json" for a, _ in page.scripts), "metadata missing"
+        for attrs, body in page.scripts:
+            if attrs.get("type") == "application/ld+json":
+                json.loads(body)
+            elif not attrs.get("src") and body.strip():
+                js_check(body)
+    for path in ("trust.js", "lina-chat.js"):
+        js_check((ROOT / path).read_text(encoding="utf-8"))
+    assert (ROOT / "llms.txt").read_text().startswith("# LinaWorks")
+    sec = (ROOT / ".well-known/security.txt").read_text()
+    assert "Contact: mailto:" in sec
+    expires = next(x.split(": ", 1)[1] for x in sec.splitlines() if x.startswith("Expires: "))
+    assert datetime.datetime.fromisoformat(expires.replace("Z", "+00:00")) > datetime.datetime.now(datetime.timezone.utc), "security.txt expired"
+    print("Source checks passed.")
+
+def fetch(path):
+    req = urllib.request.Request(DOMAIN + path, headers={"User-Agent": "LinaWorks-Trust-Check/1.0"})
+    with urllib.request.urlopen(req, timeout=15, context=ssl.create_default_context()) as r:
+        assert r.status == 200 and urlparse(r.url).scheme == "https" and urlparse(r.url).hostname == "www.lina-works.eu", "unexpected HTTP result"
+        return dict((k.lower(), v) for k, v in r.headers.items()), r.read(1000000).decode("utf-8", "replace")
+
+def live():
+    for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"overall\""), ("/hr/trust", "id=\"overall\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher")):
+        headers, body = fetch(path)
+        assert marker in body, "expected public route content missing"
+        if path in ("/", "/hr", "/trust", "/hr/trust"):
+            headers_check(headers)
+    print("Public production checks passed. No deployed commit identity asserted.")
+
+if __name__ == "__main__":
+    if sys.argv[1] == "source":
+        source()
+    elif sys.argv[1] == "live":
+        for i in range(5):
+            try:
+                live()
+                break
+            except Exception:
+                if i == 4:
+                    raise SystemExit("Production checks did not pass. Review privately.")
+                time.sleep(20)
+    else:
+        raise SystemExit("Unknown check mode")
