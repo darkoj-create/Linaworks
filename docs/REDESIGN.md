@@ -25,3 +25,6 @@ Preview retry: requested after the Vercel build-rate limit reset. Application co
 
 ## Revision 7: outcome-first offer
 Customer asks are mapped to specific deliverables: Agentforce, LWC, Apex, Flow, Power BI, Power Query/DAX, API integrations, workflow automation and custom apps. Corporate support and regulated fintech experience presented without employer names or private data. Existing exclusion of fintech client engagements remains. No claims of certifications, partners or guaranteed outcomes.
+
+## Revision 8: common Obsidian surfaces and knowledge-backed guide
+Shared refinements stylesheet themes legacy portfolio/contact/solutions pages; trust stylesheet themes expertise and trust pages. The local chat retrieves 14 curated bilingual entries, recognizes multiple specialist technologies, links to relevant public service pages and has a fallback for unknown questions. No live LLM, external transfer or claim of partner/certified status. Tested 12 representative queries. Visual/browser QA outstanding.
