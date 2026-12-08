@@ -1,0 +1,11 @@
+# Operational privacy procedures — draft for adoption
+Store populated records in private access-controlled storage. Never publish personal data, exploit details or secrets.
+
+## Rights requests
+Receive via privacy contact. Record arrival date, request type, minimally necessary identity verification, owner and deadline. Verify identity proportionately; do not automatically demand ID copies. Search relevant email, client-controlled systems with permission, and applicable records. Respect other persons' rights, exemptions and documented instructions. Respond without undue delay within one month; where complexity/number of requests justifies up to two further months, notify within the initial month and explain. Explain refusals and complaint rights. Forward processor-side requests to controller and assist under DPA. Requests generally free subject to GDPR exceptions. Record response and deletion decisions.
+
+## Personal data incident
+Contain and preserve evidence safely; record awareness time, affected data/systems/people, scope, causes, likely risk and mitigation; do not expose data publicly. If processor, notify controller without undue delay. If controller, notify AZOP without undue delay and where feasible within 72 hours of awareness unless unlikely to risk individuals' rights and freedoms; document rationale even for non-notification and reasons for any delay. Notify affected persons without undue delay if high risk, subject to Article 34 exceptions. Update as facts emerge. Record all personal data breaches, outcome, recovery and follow-up. Distinguish CRA/security incidents from GDPR breaches; separate reporting obligations may apply. AZOP: https://azop.hr/izvjescivanje-o-povredi-osobnih-podataka/
+
+## Vendor and project review
+Before access: assess legal role, purpose, data sensitivity, minimisation, documented instructions, contracts/DPA, subprocessor approval, data residency/transfer mechanism, MFA, least privilege, service accounts, retention, recovery and exit. Perform DPIA screening; if likely high risk, complete DPIA before processing (consult supervisory authority where residual high risk remains). Assess DPO criteria, AI classification, client regulatory/contractual requirements, and approvals. Do not ingest production data into demos or AI tools without authorisation. Review after material changes and periodically.
