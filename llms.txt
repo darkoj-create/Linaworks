@@ -9,18 +9,26 @@
 - Custom web and Android applications
 
 ## Website
-- [English home](https://www.lina-works.eu/)
-- [Croatian home](https://www.lina-works.eu/hr)
-- [Reporting demos](https://www.lina-works.eu/reporting)
-- [Salesforce, integration and applied AI](https://www.lina-works.eu/solutions)
-- [SOV web](https://www.lina-works.eu/sov-web)
-- [SOV Android](https://www.lina-works.eu/sov-app)
-- [Moody](https://www.lina-works.eu/moody)
-- [Contact](https://www.lina-works.eu/contact)
-- [Privacy](https://www.lina-works.eu/privacy)
+- [English home](https://lina-works.eu/)
+- [Croatian home](https://lina-works.eu/hr)
+- [Reporting demos](https://lina-works.eu/reporting)
+- [Salesforce, integration and applied AI](https://lina-works.eu/solutions)
+- [SOV web](https://lina-works.eu/sov-web)
+- [SOV Android](https://lina-works.eu/sov-app)
+- [Moody](https://lina-works.eu/moody)
+- [Contact](https://lina-works.eu/contact)
+- [Privacy](https://lina-works.eu/privacy)
 
 Public demos use synthetic data, not live customer systems. Contact: hello@lina-works.eu. The site assistant provides prepared guidance and is not connected to a live AI model.
 
 ## Security and transparency
-- [Trust Center](https://www.lina-works.eu/trust)
-- [Security reporting](https://www.lina-works.eu/.well-known/security.txt)
+- [Trust Center](https://lina-works.eu/trust)
+- [Security reporting](https://lina-works.eu/.well-known/security.txt)
+
+## Expertise: detailed service pages
+- [Salesforce consulting](https://lina-works.eu/salesforce-consulting)
+- [API integrations](https://lina-works.eu/api-integrations)
+- [Power BI consulting](https://lina-works.eu/power-bi-consulting)
+- [Business process automation](https://lina-works.eu/business-automation)
+
+Croatian versions are available under /hr/. Business mailbox setup is pending; use the contact page for the current contact route.
