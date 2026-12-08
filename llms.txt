@@ -20,3 +20,7 @@
 - [Privacy](https://www.lina-works.eu/privacy)
 
 Public demos use synthetic data, not live customer systems. Contact: hello@lina-works.eu. The site assistant provides prepared guidance and is not connected to a live AI model.
+
+## Security and transparency
+- [Trust Center](https://www.lina-works.eu/trust)
+- [Security reporting](https://www.lina-works.eu/.well-known/security.txt)
