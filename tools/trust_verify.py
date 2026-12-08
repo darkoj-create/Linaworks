@@ -95,11 +95,21 @@ def fetch(path):
         return dict((k.lower(), v) for k, v in r.headers.items()), r.read(1000000).decode("utf-8", "replace")
 
 def live():
+    failures = []
     for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"overall\""), ("/hr/trust", "id=\"overall\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher")):
-        headers, body = fetch(path)
-        assert marker in body, "expected public route content missing"
-        if path in ("/", "/hr", "/trust", "/hr/trust"):
-            headers_check(headers)
+        try:
+            headers, body = fetch(path)
+            assert marker in body, "expected public route content missing"
+            if path in ("/", "/hr", "/trust", "/hr/trust"):
+                headers_check(headers)
+            print("Route passed:", path, flush=True)
+        except Exception as exc:
+            # Only publish the check category, never response bodies or credentials.
+            reason = str(exc) if isinstance(exc, AssertionError) else type(exc).__name__
+            failures.append(path)
+            print("Route check failed:", path, "-", reason, flush=True)
+    if failures:
+        raise RuntimeError("One or more public checks failed")
     print("Public production checks passed. No deployed commit identity asserted.")
 
 if __name__ == "__main__":
