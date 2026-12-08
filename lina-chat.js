@@ -7,7 +7,7 @@
     ask:'Pitaj Linu', title:'Lina', sub:'Vaša vodičica kroz LinaWorks', close:'Zatvori razgovor', badge:'Pregled · bez AI povezivanja',
     intro:'Bok, ja sam Lina. Dobre ideje volim pretvoriti u koristan prvi korak. Što vas zanima?',
     notice:'Zasad nudim pripremljene odgovore. Slobodni AI razgovor stiže nakon povezivanja API-ja.',
-    topics:['Izvještaji','AI i integracije','Aplikacija po mjeri'],
+    topics:['Izvještaji i KPI','Salesforce i AI','Aplikacija po mjeri','Integracije sustava','Automatizacija'],
     label:'Opišite svoj problem', placeholder:'Primjer: svaki tjedan spajamo pet tablica…', send:'Nastavi',
     handoff:'Pripremi upit ↗', clear:'Novi razgovor', more:'Pogledaj primjer →',
     local:'Opis ostaje u ovom pregledniku dok ga sami ne pošaljete e-poštom.',
@@ -15,13 +15,15 @@
     answers:[
       'Kad se izvještaji rade ručno, dobar početak je utvrditi izvore podataka, KPI-jeve i odluke koje izvještaj treba podržati. LinaWorks povezuje izvore podataka, automatizaciju i pregled rezultata prema potrebama organizacije. Koji izvještaj vašem timu oduzima najviše vremena?',
       'Salesforce i AI mogu pomoći pri obradi upita, pronalaženju informacija i pripremi odgovora uz ljudsku provjeru. Za vaš tim prvi korak može biti jedan jasno definiran postupak. Što agenti danas rade ručno?',
-      'Krenimo od toga tko će koristiti aplikaciju i što treba moći napraviti. SOV povezuje članove, opremu, predaje i dokumentaciju, a Moody pokazuje primjenu unosa i analitike. Koji bi problem rješavala vaša aplikacija?'
+      'Krenimo od toga tko će koristiti aplikaciju i što treba moći napraviti. SOV povezuje članove, opremu, predaje i dokumentaciju, a Moody pokazuje primjenu unosa i analitike. Koji bi problem rješavala vaša aplikacija?',
+      'Povezujemo CRM, kontaktne centre, baze, tablice i aplikacije putem API-ja i webhookova. Počinjemo mapiranjem izvora, identifikatora, osvježavanja, validacije i obrade grešaka. Koje sustave želite povezati?',
+      'Automatizaciju počinjemo od ponavljajućeg zadatka, njegovih ulaza, pravila i iznimaka. Dogovaramo način provjere, upozorenja i održavanja. Koji proces danas radite ručno?'
     ]
   } : {
     ask:'Ask Lina', title:'Lina', sub:'Your guide to LinaWorks', close:'Close conversation', badge:'Preview · AI not connected',
     intro:'Hi, I’m Lina. I like turning good ideas into a useful first step. What would you like to explore?',
     notice:'For now, I offer prepared answers. Open-ended AI chat will follow once the API is connected.',
-    topics:['Reporting','AI & integrations','Custom application'],
+    topics:['Reporting & KPIs','Salesforce & AI','Custom application','System integrations','Automation'],
     label:'Describe your problem', placeholder:'For example: we merge five spreadsheets every week…', send:'Continue',
     handoff:'Prepare an inquiry ↗', clear:'New conversation', more:'See an example →',
     local:'Your description stays in this browser until you choose to send it by email.',
@@ -29,7 +31,9 @@
     answers:[
       'When reports are assembled manually, start with the data sources, KPIs and decisions the report should support. LinaWorks connects data sources, automation and reporting around the needs of each organisation. Which report takes your team the most time?',
       'Salesforce and AI can support request handling, information retrieval and response drafting with human review. A first step for your team can focus on one well-defined workflow. What do your agents do manually today?',
-      'Start with who will use the application and what they need to do. SOV connects members, equipment, submissions and documentation; Moody demonstrates check-ins and analytics. What would your application help people do?'
+      'Start with who will use the application and what they need to do. SOV connects members, equipment, submissions and documentation; Moody demonstrates check-ins and analytics. What would your application help people do?',
+      'We connect CRMs, contact centres, databases, spreadsheets and apps through APIs and webhooks. We start by mapping sources, matching keys, refresh frequency, validation and error handling. Which systems need to be connected?',
+      'Automation starts with a repetitive task, its inputs, rules and exceptions. We agree on validation, alerting and maintenance. Which process is manual today?'
     ]
   };
   const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/lina-sunset-brand.jpg" alt="" width="1536" height="864"></span>';
@@ -80,8 +84,8 @@
   t.topics.forEach((topic,index) => {
     const button = document.createElement('button');button.type = 'button';button.textContent = topic;
     button.addEventListener('click', () => {
-      message(topic,'user');service = ['reporting','ai','app'][index];
-      message(t.answers[index],'assistant',`${prefix}/${['reporting','solutions#ai-consulting','sov-web'][index]}`);
+      message(topic,'user');service = ['reporting','ai','app','other','other'][index];
+      message(t.answers[index],'assistant',`${prefix}/${['reporting','solutions#salesforce','sov-web','solutions','solutions'][index]}`);
       handoff.href = `${prefix}/contact?service=${service}`;
     });
     host.querySelector('.lina-chat-topics').append(button);
@@ -89,7 +93,7 @@
   host.querySelector('.lina-chat-reset').addEventListener('click', reset);
   host.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();const text = input.value.trim();if (!text) return;
-    description = text;message(text,'user');input.value = '';message(t.free);
+    description = text;message(text,'user');input.value = '';const q=text.toLowerCase();const rules=[/power bi|tableau|kpi|report|izvješt|izvjest|analitik|dashboard/,/salesforce|agentforce|apex|lwc|service cloud/,/aplikacij|application|android|portal|offline/,/integrac|integrat|webhook|\bapi\b|connect|povez|sinkron|sync/,/automat|ručno|rucno|manual|ponavlj|repetit/];const index=rules.findIndex(rule=>rule.test(q));if(index>=0){service=['reporting','ai','app','other','other'][index];handoff.href=prefix+'/contact?service='+service;message(t.answers[index],'assistant',prefix+'/'+['reporting','solutions#salesforce','sov-web','solutions','solutions'][index]);}else message(t.free);
   });
   handoff.addEventListener('click', () => {
     if (!description) return;
