@@ -1,0 +1,11 @@
+# IndexNow requires this exact ownership proof to be publicly served.
+# This is not a credential and grants no access to private systems.
+[extend]
+useDefault = true
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Exact public IndexNow ownership token in its two intended files"
+condition = "AND"
+regexes = ['''^a8c35e91d4f2476ba072be9f5c381d62$''']
+paths = ['''^tools/visibility\.py$''', '''^a8c35e91d4f2476ba072be9f5c381d62\.txt$''']
