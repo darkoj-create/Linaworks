@@ -8,11 +8,12 @@
   const selected = new URLSearchParams(location.search).get('service');
   if (Array.from(service.options).some(option => option.value === selected)) service.value = selected;
   try {
-    const draft = JSON.parse(sessionStorage.getItem('linaworks-inquiry') || 'null');
-    if (draft && typeof draft.description === 'string') {
+    const stored = sessionStorage.getItem('linaworks-inquiry');
+    sessionStorage.removeItem('linaworks-inquiry');
+    const draft = JSON.parse(stored || 'null');
+    if (draft && typeof draft.description === 'string' && Number.isFinite(draft.createdAt) && Date.now() >= draft.createdAt && Date.now() - draft.createdAt <= 30*60*1000) {
       form.elements.problem.value = draft.description.slice(0, 4000);
       if (!selected && Array.from(service.options).some(option => option.value === draft.service)) service.value = draft.service;
-      sessionStorage.removeItem('linaworks-inquiry');
     }
   } catch { /* Contact works normally when browser storage is unavailable. */ }
   const status = document.getElementById('inquiry-status');
@@ -20,7 +21,7 @@
     if (!form.reportValidity()) return null;
     const data = new FormData(form);
     const subject = `LinaWorks — ${service.options[service.selectedIndex].text}`;
-    const body = `${hr ? 'Ime' : 'Name'}: ${String(data.get('name')).trim()}\nEmail: ${String(data.get('email')).trim()}\n${hr ? 'Područje' : 'Service'}: ${service.options[service.selectedIndex].text}\n\n${String(data.get('problem')).trim()}`;
+    const body = `${hr ? 'Ime' : 'Name'}: ${String(data.get('name') || '').trim()}\nEmail: ${String(data.get('email') || '').trim()}\n${hr ? 'Područje' : 'Service'}: ${service.options[service.selectedIndex].text}\n\n${String(data.get('problem')).trim()}`;
     document.getElementById('prepared-message').value = body;
     document.getElementById('prepared-mail').href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.getElementById('inquiry-preview').hidden = false;
@@ -44,4 +45,6 @@
       status.textContent = hr ? 'Označeni tekst kopirajte ručno i pošaljite e-poštom.' : 'Copy the selected text manually and send it by email.';
     }
   });
+  const controls = document.getElementById('inquiry-controls');
+  if (controls) controls.disabled = false;
 })();
