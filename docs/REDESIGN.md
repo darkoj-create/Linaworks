@@ -34,3 +34,6 @@ Bilingual expandable controls, synthetic masking example, explicit Agentforce li
 
 ## Revision 10
 Integrated original Lina avatar as actionable concierge; six balanced business service areas; cross-industry professional experience; broader AI knowledge. No employer endorsement or internal figures. Fintech engagement exclusion preserved. Browser QA pending.
+
+## Revision 11: photo integrated into hero
+Restore original full Lina photograph. Blend into Obsidian hero using responsive edge masks; guide actions sit on the image's dark lower edge without a separate concierge card. Preserve existing local chat actions, all six service entrances and demos. Production release requested by owner.
