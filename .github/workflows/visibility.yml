@@ -1,0 +1,40 @@
+name: Search visibility
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'llms.txt'
+      - 'tools/visibility.py'
+      - '.github/workflows/visibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visibility-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  metadata:
+    name: Search metadata validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/visibility.py source
+  indexnow:
+    name: IndexNow submission
+    needs: metadata
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/visibility.py notify
