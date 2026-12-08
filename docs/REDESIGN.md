@@ -14,3 +14,6 @@ Approved direction: black marble, brushed silver, subtle 3D framing, menu-first 
 
 ## Revision 4: compact menu-first layout
 Four direct service entrances, three compact project previews, one trust strip, short contact. Existing interactive demos and longer biography/engineering content remain accessible in native disclosure panels; original anchors open their enclosing details. Removed generic cloud/bar-chart/code symbols from product links to avoid implying they are official logos. Use accurate text names Salesforce & Agentforce, Microsoft Power BI. Vendor branding requires checking permission; official references: https://www.salesforce.com/company/legal/tmcusageguidelines/ and https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks . No claim of partnership or certification.
+
+## Revision 5: interactive analytics cockpit
+Synthetic demand/capacity model, 7–90 days, 1×/10×/100× volume, three channel options, four scenarios, 60–140% staffing. Animated KPIs and SVG chart, day scrubber, backlog view, computed insights, export CSV. Starting queue zero; no live AI or real client data. Tested 432 parameter combinations in the model before committing; browser interaction and performance not yet verified.
