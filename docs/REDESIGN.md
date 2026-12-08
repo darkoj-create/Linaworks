@@ -37,3 +37,6 @@ Integrated original Lina avatar as actionable concierge; six balanced business s
 
 ## Revision 11: photo integrated into hero
 Restore original full Lina photograph. Blend into Obsidian hero using responsive edge masks; guide actions sit on the image's dark lower edge without a separate concierge card. Preserve existing local chat actions, all six service entrances and demos. Production release requested by owner.
+
+## Revision 12: Lina at Work
+Three AI illustration thumbnails cropped from the owner-approved Lina role concepts (Reporting, Security and Android), eliminating the generated wordmarks and unsupported marketing assertions. The original hero photo and official existing brand mark remain unchanged. The illustrations are clearly marked; actual project screenshots and security evidence remain separate. Bilingual role navigation goes directly to existing relevant expertise pages. No external image service or tracking.
