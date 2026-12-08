@@ -22,3 +22,6 @@ Synthetic demand/capacity model, 7–90 days, 1×/10×/100× volume, three chann
 Default orthographic 3D chart with three depth lanes (incoming, closed, end-of-day queue), shared vertical count axis, adjustable viewing angle, timeline playback, daily selection and commentary, baseline comparison. Existing flat flow and backlog charts remain. Geometry tested across 24 combinations of period, viewing angle and scale. Playback moves day selection, not whole-period KPI totals. Motion-reduction respected. No WebGL, external assets or live AI. Browser QA still required.
 
 Preview retry: requested after the Vercel build-rate limit reset. Application code unchanged.
+
+## Revision 7: outcome-first offer
+Customer asks are mapped to specific deliverables: Agentforce, LWC, Apex, Flow, Power BI, Power Query/DAX, API integrations, workflow automation and custom apps. Corporate support and regulated fintech experience presented without employer names or private data. Existing exclusion of fintech client engagements remains. No claims of certifications, partners or guaranteed outcomes.
