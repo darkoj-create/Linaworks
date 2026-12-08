@@ -11,3 +11,6 @@ User requested modern white / graphite / metallic black, then total minimalism. 
 
 ## Revision 3: Obsidian
 Approved direction: black marble, brushed silver, subtle 3D framing, menu-first navigation, short benefits and direct service links. Reuses original Lina image and inline logo path; no generated human/panther substitute. Marble is a local decorative SVG; no dependencies, external tracking or WebGL. Preserves existing demos and content. Browser QA still required before release. 
+
+## Revision 4: compact menu-first layout
+Four direct service entrances, three compact project previews, one trust strip, short contact. Existing interactive demos and longer biography/engineering content remain accessible in native disclosure panels; original anchors open their enclosing details. Removed generic cloud/bar-chart/code symbols from product links to avoid implying they are official logos. Use accurate text names Salesforce & Agentforce, Microsoft Power BI. Vendor branding requires checking permission; official references: https://www.salesforce.com/company/legal/tmcusageguidelines/ and https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks . No claim of partnership or certification.
