@@ -56,7 +56,7 @@ def headers_check(headers):
     hsts = re.search(r"max-age=(\d+)", headers.get("strict-transport-security", ""), re.I)
     assert hsts and int(hsts.group(1)) >= 31536000, "HSTS check failed"
     csp = headers.get("content-security-policy", "")
-    for value in ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'", "script-src 'self'", "script-src-attr 'none'", "style-src 'self'", "style-src-attr 'none'", "form-action 'self'", "connect-src 'self' https://api.github.com"):
+    for value in ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'", "script-src 'self'", "script-src-attr 'none'", "style-src 'self'", "style-src-attr 'none'", "form-action 'self'", "connect-src 'self'"):
         assert value in csp, "CSP baseline check failed"
     assert "'unsafe-inline'" not in csp and "'unsafe-eval'" not in csp, "CSP unsafe execution"
     for value in ("camera=()", "microphone=()", "geolocation=()"):
@@ -96,8 +96,10 @@ def source():
         html = (ROOT / path).read_text(encoding="utf-8")
         assert "azop.hr" in html and "sessionStorage" in html and "hello@lina-works.eu" in html, "privacy notice baseline missing"
     assert "fonts.googleapis.com" not in (ROOT / "studio.css").read_text(), "unsolicited font request"
-    trust = (ROOT / "trust.js").read_text()
-    assert "trigger.addEventListener('click'" in trust and not trust.strip().endswith("load()})();"), "external evidence request must be user-initiated"
+    for path in ("trust.html", "hr/trust.html"):
+        html = (ROOT / path).read_text(encoding="utf-8")
+        assert 'id="external-evidence-title"' in html, "external evidence missing"
+        assert 'id="overall"' not in html and '/trust.js' not in html, "internal CI widget exposed"
     assert (ROOT / "llms.txt").read_text().startswith("# LinaWorks")
     sec = (ROOT / ".well-known/security.txt").read_text()
     assert "Contact: mailto:" in sec
@@ -117,7 +119,7 @@ def fetch(path):
 
 def live():
     failures = []
-    for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"overall\""), ("/hr/trust", "id=\"overall\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher"), ("/privacy", "sessionStorage"), ("/hr/privacy", "sessionStorage")):
+    for path, marker in (("/", "application/ld+json"), ("/hr", "application/ld+json"), ("/trust", "id=\"external-evidence-title\""), ("/hr/trust", "id=\"external-evidence-title\""), ("/llms.txt", "# LinaWorks"), ("/.well-known/security.txt", "Contact: mailto:"), ("/lina-chat.js", "lina-chat-launcher"), ("/privacy", "sessionStorage"), ("/hr/privacy", "sessionStorage")):
         try:
             headers, body = fetch(path)
             assert marker in body, "expected public route content missing"
