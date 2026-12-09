@@ -1,0 +1,1 @@
+document.querySelectorAll(".language-switch a").forEach(a=>{a.href+=location.hash;});

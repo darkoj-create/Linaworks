@@ -1,0 +1,4 @@
+[data-lw-style="s1"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){border-top:1px solid #c8c9c0;padding:28px 0}
+[data-lw-style="s2"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){font-size:24px;margin:0 0 15px}
+[data-lw-style="s3"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){display:flex;flex-wrap:wrap;gap:12px 24px}
+[data-lw-style="s4"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){text-decoration:underline;text-underline-offset:4px}

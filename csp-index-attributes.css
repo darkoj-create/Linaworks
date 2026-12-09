@@ -1,0 +1,16 @@
+[data-lw-style="s1"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){border-top:1px solid var(--line);padding:48px 0;background:#15191d;color:#f3f2ec}
+[data-lw-style="s2"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){font-size:11px;letter-spacing:.1em;color:#ff8177;font-weight:bold;margin:0 0 12px}
+[data-lw-style="s3"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:0 0 12px;line-height:1.12}
+[data-lw-style="s4"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){color:#c5c8c9;max-width:680px;margin:0 0 26px}
+[data-lw-style="s5"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){max-width:950px;border-top:1px solid #596066}
+[data-lw-style="s6"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;padding:16px 0;border-bottom:1px solid #596066}
+[data-lw-style="s7"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){color:#aab1b5}
+[data-lw-style="s8"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){color:#f3f2ec}
+[data-lw-style="s9"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){max-width:800px;margin:26px 0 15px;color:#c5c8c9}
+[data-lw-style="s10"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){color:#ff8177;text-decoration:underline;text-underline-offset:4px}
+[data-lw-style="s11"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){border-top:1px solid #c8c9c0;padding:28px 0}
+[data-lw-style="s12"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){font-size:24px;margin:0 0 15px}
+[data-lw-style="s13"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){display:flex;flex-wrap:wrap;gap:12px 24px}
+[data-lw-style="s14"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){text-decoration:underline;text-underline-offset:4px}
+[data-lw-style="s15"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){display:block;margin-top:8px}
+[data-lw-style="s16"]:not(#lw-css-priority-a):not(#lw-css-priority-b):not(#lw-css-priority-c){text-decoration:underline}

@@ -56,8 +56,9 @@ def headers_check(headers):
     hsts = re.search(r"max-age=(\d+)", headers.get("strict-transport-security", ""), re.I)
     assert hsts and int(hsts.group(1)) >= 31536000, "HSTS check failed"
     csp = headers.get("content-security-policy", "")
-    for value in ("object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'"):
+    for value in ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'", "script-src 'self'", "script-src-attr 'none'", "style-src 'self'", "style-src-attr 'none'", "form-action 'self'", "connect-src 'self' https://api.github.com"):
         assert value in csp, "CSP baseline check failed"
+    assert "'unsafe-inline'" not in csp and "'unsafe-eval'" not in csp, "CSP unsafe execution"
     for value in ("camera=()", "microphone=()", "geolocation=()"):
         assert value in headers.get("permissions-policy", ""), "Permissions Policy check failed"
 
@@ -65,10 +66,14 @@ def source():
     cfg = json.loads((ROOT / "vercel.json").read_text())
     headers = next(x["headers"] for x in cfg["headers"] if x["source"] == "/(.*)")
     headers_check({h["key"].lower(): h["value"] for h in headers})
-    for path in PAGES:
+    for path in sorted(list(ROOT.glob("*.html")) + list((ROOT / "hr").glob("*.html"))):
+        path = str(path.relative_to(ROOT))
         html = (ROOT / path).read_text(encoding="utf-8")
         page = Page()
         page.feed(html)
+        assert not re.search(r"<style\b", html, re.I), "inline style block: " + path
+        assert not re.search(r"\sstyle\s*=", html, re.I), "inline style attribute: " + path
+        assert not re.search(r"\son[a-z]+\s*=", html, re.I), "inline event handler: " + path
         assert "/lina-chat.js" in html, "chat script missing"
         if path.endswith("index.html"):
             assert "/assets/lina-hero-friendly.webp" in html, "brand asset missing"
@@ -78,8 +83,10 @@ def source():
             if attrs.get("type") == "application/ld+json":
                 json.loads(body)
             elif not attrs.get("src") and body.strip():
-                js_check(body)
-    for path in ("trust.js", "lina-chat.js", "contact.js"):
+                raise AssertionError("executable inline script: " + path)
+            elif attrs.get("src", "").startswith("/"):
+                assert (ROOT / attrs["src"].lstrip("/")).is_file(), "missing script: " + path
+    for path in ["trust.js", "lina-chat.js", "contact.js", "analytics-spatial.js"] + [str(p.relative_to(ROOT)) for p in list(ROOT.glob("csp-*.js")) + list((ROOT / "hr").glob("csp-*.js"))]:
         js_check((ROOT / path).read_text(encoding="utf-8"))
     for path in ("contact.html", "hr/contact.html"):
         html = (ROOT / path).read_text(encoding="utf-8")

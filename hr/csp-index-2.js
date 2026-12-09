@@ -1,0 +1,2 @@
+document.getElementById('brief').addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('problem').value,mail=document.getElementById('email').value;location.href='mailto:hello@lina-works.eu?subject='+encodeURIComponent('Upit za LinaWorks')+'&body='+encodeURIComponent(p+(mail?'\n\nKontakt: '+mail:''));});
+document.querySelector('#brief button[type=submit]').disabled=false;
