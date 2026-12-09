@@ -1,43 +1,35 @@
-/* LinaWorks / natural brand landscape + service-specific product workbenches.
-   Existing panoramic brand art; no repeated persona thumbnails or generated marks. */
-.intro .lina-landscape-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;isolation:isolate;min-height:390px;padding-block:38px 28px;overflow:hidden}
-.lina-landscape-hero .intro-copy{position:relative;z-index:2;max-width:610px;padding-block:8px;align-self:center}
+/* LinaWorks / natural full-scene brand photography.
+   All four local WebP scenes are creative treatments of the supplied Lina photos.
+   No badges, generated wordmarks, fake product screenshots or persona cards. */
+.intro .lina-landscape-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;isolation:isolate;min-height:440px;padding-block:38px 28px;overflow:hidden}
+.lina-landscape-hero .intro-copy{position:relative;z-index:2;max-width:52%;padding-block:8px;align-self:center}
 .lina-landscape-hero .intro-copy h1{max-width:16ch}
-.lina-landscape{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.lina-landscape img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:72% 48%;filter:saturate(.88);mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 100%)}
-.lina-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e10 0%,#0d0e10f0 30%,#0d0e10af 47%,#0d0e1020 70%,#0d0e1000 88%),linear-gradient(0deg,#0d0e10 0%,transparent 24%,transparent 80%,#0d0e1050 100%);pointer-events:none}
-.lina-landscape-hero .lina-landscape-credit{position:absolute;right:var(--gutter,20px);bottom:6px;z-index:1;max-width:35%;font-size:11px;color:#e3e1e3;margin:0;text-align:right;text-shadow:0 2px 6px #000}
+.lina-landscape{position:absolute;inset:0 0 0 20%;z-index:-1;overflow:hidden;pointer-events:none}
+.lina-landscape img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:88% 55%}
+.lina-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e10 0%,#0d0e10e8 16%,#0d0e10a0 33%,#0d0e1010 57%,transparent 77%),linear-gradient(0deg,#0d0e10 0%,#0d0e1020 15%,transparent 30%,transparent 86%,#0d0e1040 100%);pointer-events:none}
 .lina-guide-inline{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}
 .lina-guide-action{font:650 13px/1.5 system-ui,sans-serif;min-height:44px;background:transparent;color:#e6e2eb;border:0;border-bottom:1px solid #8e8797;cursor:pointer;padding:7px 0}
 .lina-guide-action:hover{color:white;border-color:white}
 .lina-guide-inline>span{font-size:11px;color:#b9b8bf}
 .lina-guide-action:focus-visible{outline:2px solid #d5deff;outline-offset:3px}
-.intro .lina-expertise-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(22px,5vw,60px)}
-.lina-expertise-copy{min-width:0}
-.lina-workbench{border:1px solid #5e626d;border-radius:10px;overflow:hidden;min-width:0;background:linear-gradient(140deg,#252830,#121418);box-shadow:0 14px 35px #0004;color:#edf0f5;font:14px/1.5 system-ui,sans-serif}
-.workbench-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #4f535e;padding:12px 16px;color:#bdc3cf;font-size:10px;letter-spacing:.07em}
-.workbench-label{font-weight:700;color:#ece9f4}
-.workbench-content{padding:18px 20px}
-.workbench-kicker{display:block;color:#e5e3eb;font-size:15px;font-weight:650;letter-spacing:-.02em}
-.workbench-chart{margin-top:13px;width:100%;overflow:hidden}
-.workbench-chart svg{width:100%;height:auto;display:block}
-.workbench-legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px;color:#d0d5df;font-size:11px}
-.workbench-legend span{display:inline-flex;align-items:center;gap:6px}
-.workbench-legend i{width:14px;height:2px;background:#ded0fc;display:inline-block}
-.workbench-legend span:nth-child(2) i{background:#9faab8}
-.lina-workbench p{font-size:13px;color:#bdc3ce;margin:10px 0}
-.lina-workbench a{display:inline-flex;align-items:center;min-height:44px;color:#eee9f9;text-decoration:underline;text-underline-offset:5px;font-weight:650;font-size:13px}
-.workbench-record{padding:12px;background:#13151a;border:1px solid #555965;border-radius:5px;margin-top:12px}
-.workbench-record small{display:block;color:#b6bccb;font-size:10px;letter-spacing:.06em;margin-bottom:6px}
-.workbench-record code{display:block;white-space:normal;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,Consolas,monospace;color:#f0f1f5}
-.workbench-transform{display:flex;align-items:center;gap:8px;color:#c5c6cf;font-size:11px;margin:9px 0}
-.workbench-transform span{font-size:18px;color:#ded0fc}
-.workbench-record.protected{border-color:#858091;background:#24242e;margin-top:0}
-.android-workbench-body{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:18px;padding:18px;align-items:center}
-.workbench-device{min-width:0;max-width:155px;border:4px solid #7d818b;border-radius:15px;background:#13151a;overflow:hidden;box-shadow:0 10px 22px #0006;transform:rotate(-3deg)}
-.workbench-device img{width:100%;height:auto;display:block}
-.android-workbench-copy{min-width:0}
-.android-workbench-copy strong{display:block;font-size:clamp(18px,2.1vw,27px);line-height:1.15;letter-spacing:-.035em;margin-top:8px;color:#f4f3f6}
-@media(min-width:850px){.intro .lina-landscape-hero{min-height:430px}.lina-landscape-hero .intro-copy{max-width:52%}.lina-landscape img{object-position:center 50%}}
-@media(max-width:849px){.intro .lina-landscape-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:22px 10px;gap:0;overflow:visible}.lina-landscape-hero .intro-copy{max-width:none;order:0;padding-block:0}.lina-landscape{position:relative;order:1;inset:auto;min-height:0;aspect-ratio:16/8.4;margin:0 calc(-1 * var(--gutter,20px));z-index:0}.lina-landscape img{object-position:72% center;mask-image:none;-webkit-mask-image:none}.lina-landscape::after{background:linear-gradient(180deg,#0d0e10 0%,#0d0e1000 25%,#0d0e1000 76%,#0d0e10 100%),linear-gradient(90deg,#0d0e104d,transparent 30%)}.lina-landscape-hero .lina-landscape-credit{position:relative;order:2;right:auto;bottom:auto;max-width:none;text-align:right;margin-top:-22px;margin-bottom:8px}.lina-guide-inline{margin-top:7px}}
-@media(max-width:750px){.intro .lina-expertise-intro{grid-template-columns:minmax(0,1fr);gap:18px}.lina-workbench{max-width:560px}.workbench-content{padding:14px}.workbench-top{padding:10px 12px}.android-workbench-body{padding:14px;gap:13px}}
+.intro.lina-scene-intro{padding:0;position:relative;overflow:hidden;isolation:isolate}
+.intro .lina-expertise-intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:400px;padding-block:38px 32px;isolation:isolate}
+.lina-expertise-copy{position:relative;z-index:1;min-width:0;max-width:53%}
+.lina-expertise-copy h1{font-size:clamp(34px,4.2vw,64px);max-width:17ch}
+.lina-expertise-copy p{font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:52ch}
+.lina-expertise-scene{position:absolute;inset:0 0 0 34%;z-index:-1;overflow:hidden;pointer-events:none}
+.lina-expertise-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:65% 45%}
+.lina-expertise-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e10 0%,#0d0e10ee 8%,#0d0e10ac 24%,#0d0e1010 49%,transparent 72%),linear-gradient(0deg,#0d0e10 0%,transparent 20%,transparent 88%,#0d0e1040 100%);pointer-events:none}
+.scene-security img{object-position:67% 46%}
+.scene-android img{object-position:48% 47%}
+.intro .lina-scene-action{margin:8px 0 0 10px;background:transparent;color:#f1eef5;border:0;border-radius:0;text-decoration:underline;text-underline-offset:5px;font-size:13px;padding:12px 0}
+.intro .lina-scene-action:hover{color:white}
+.real-project-link{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #515561;text-decoration:none}
+.real-project-link>img{display:block;width:68px;height:110px;object-fit:contain;object-position:center;background:#101217;border:1px solid #787c86;border-radius:9px}
+.real-project-link>span{min-width:0;display:grid;gap:4px}
+.real-project-link small{font-size:10px;letter-spacing:.07em;color:#b9c3d4}
+.real-project-link strong{font-size:17px;color:inherit}
+.real-project-link>span>span{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1200px){.intro .lina-landscape-hero{min-height:480px}.intro .lina-expertise-intro{min-height:440px}}
+@media(max-width:849px){.intro .lina-landscape-hero,.intro .lina-expertise-intro{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:22px 4px;gap:0;overflow:visible}.lina-landscape-hero .intro-copy,.lina-expertise-copy{max-width:none;order:0;padding-block:0;align-self:stretch}.lina-landscape,.lina-expertise-scene{position:relative;order:1;inset:auto;min-height:0;aspect-ratio:16/9;margin:6px -5.55% 0;z-index:0}.lina-landscape{margin-inline:calc(-1 * var(--gutter,20px));aspect-ratio:16/8.6}.lina-landscape img{object-position:88% center}.lina-expertise-scene img{object-position:center 45%}.lina-landscape::after,.lina-expertise-scene::after{background:linear-gradient(180deg,#0d0e10 0%,transparent 20%,transparent 83%,#0d0e10 100%)}.lina-guide-inline{margin-top:7px}.intro .lina-scene-action{margin-left:10px}.intro .lina-expertise-copy h1{max-width:22ch}}
+@media(max-width:380px){.intro .lina-scene-action{margin-left:0;display:block;width:max-content}.lina-guide-inline>span{display:none}}
