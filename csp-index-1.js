@@ -1,0 +1,1 @@
+document.querySelectorAll('img').forEach(img=>{const fail=()=>img.parentElement.classList.add('missing');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});

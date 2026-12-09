@@ -1,0 +1,1 @@
+(()=>{function reveal(){const id=location.hash.slice(1);const target=document.getElementById(id);if(!target)return;const d=target.matches('details')?target:target.closest('details');if(d)d.open=true;}window.addEventListener('hashchange',reveal);reveal();})();
