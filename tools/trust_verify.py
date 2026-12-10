@@ -59,7 +59,7 @@ def headers_check(headers):
     for value in ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'", "script-src 'self'", "script-src-attr 'none'", "style-src 'self'", "style-src-attr 'none'", "form-action 'self'", "connect-src 'self'"):
         assert value in csp, "CSP baseline check failed"
     assert "'unsafe-inline'" not in csp and "'unsafe-eval'" not in csp, "CSP unsafe execution"
-    for value in ("camera=()", "microphone=()", "geolocation=()"):
+    for value in ("camera=()", "microphone=()", "geolocation=()", "payment=()", "usb=()", "serial=()", "bluetooth=()", "accelerometer=()", "gyroscope=()", "magnetometer=()"):
         assert value in headers.get("permissions-policy", ""), "Permissions Policy check failed"
 
 def source():
@@ -99,6 +99,7 @@ def source():
     for path in ("trust.html", "hr/trust.html"):
         html = (ROOT / path).read_text(encoding="utf-8")
         assert 'id="external-evidence-title"' in html, "external evidence missing"
+        assert 'id="lina-shield"' in html and "X25519MLKEM768" in html, "cryptographic assurance missing"
         assert 'id="overall"' not in html and '/trust.js' not in html, "internal CI widget exposed"
     assert (ROOT / "llms.txt").read_text().startswith("# LinaWorks")
     sec = (ROOT / ".well-known/security.txt").read_text()
