@@ -1,0 +1,2 @@
+# Optional Metricool analytics
+Consent-gated pixel on the bilingual home, insights and calculator pages only. Settings available there and on privacy pages. No remote executable script; CSP allows tracker images only. No query strings or fragments, no referrer, no tracking on previews or contact/privacy pages. Counts represent opted-in visitors. Verify pixel receipt in Metricool and check network behavior before/after consent and revocation. Confirm account processor terms and retention before relying on analytics. No paid plan enabled.

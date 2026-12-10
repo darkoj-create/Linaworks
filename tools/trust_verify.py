@@ -86,7 +86,7 @@ def source():
                 raise AssertionError("executable inline script: " + path)
             elif attrs.get("src", "").startswith("/"):
                 assert (ROOT / attrs["src"].lstrip("/")).is_file(), "missing script: " + path
-    for path in ["trust.js", "lina-chat.js", "contact.js", "analytics-spatial.js"] + [str(p.relative_to(ROOT)) for p in list(ROOT.glob("csp-*.js")) + list((ROOT / "hr").glob("csp-*.js"))]:
+    for path in ["trust.js", "lina-chat.js", "contact.js", "analytics-spatial.js", "visit-analytics.js"] + [str(p.relative_to(ROOT)) for p in list(ROOT.glob("csp-*.js")) + list((ROOT / "hr").glob("csp-*.js"))]:
         js_check((ROOT / path).read_text(encoding="utf-8"))
     for path in ("contact.html", "hr/contact.html"):
         html = (ROOT / path).read_text(encoding="utf-8")
