@@ -9,6 +9,8 @@
 - Custom web and Android applications
 
 ## Website
+- [Interactive lab](https://lina-works.eu/demos) — operations simulation and source integration using synthetic data.
+- [Interactive lab (HR)](https://lina-works.eu/hr/demos)
 - [English home](https://lina-works.eu/)
 - [Croatian home](https://lina-works.eu/hr)
 - [Reporting demos](https://lina-works.eu/reporting)
