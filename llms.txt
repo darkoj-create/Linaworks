@@ -1,6 +1,6 @@
 # LinaWorks
 
-> Independent business systems and operational intelligence studio in Zagreb, Croatia. Salesforce, API integration, process automation, reporting, KPI interpretation and custom applications.
+> Independent business technology studio in Zagreb, Croatia. Salesforce, API integration, process automation, reporting, KPI interpretation and custom applications.
 
 ## Services
 - Salesforce Service Cloud, Apex, LWC, Flow and Agentforce
