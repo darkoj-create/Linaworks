@@ -1,0 +1,2 @@
+# Proposed LinaWorks B2B pricing
+Review before merge/publication: verify business registration, applicable tax treatment, capacity, margin and current contact readiness. These are starting prices for tightly bounded scope; not binding quotes. Benchmark: https://performa.hr/cjenik (senior development €70/h, BI/data/AI €80/h); https://sanandreas.hr/hr/cjenik (€40/h plus VAT for custom work). No fintech engagements. No paid services activated.
