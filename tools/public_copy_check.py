@@ -31,6 +31,13 @@ def main():
     for p in paths:
         h=Visible(); h.feed(p.read_text(encoding="utf-8"))
         for issue in issues(" ".join(h.parts)): errors.append(f"{p.relative_to(ROOT)}: {issue}")
+        if p.name == "trust.html":
+            raw=p.read_text(encoding="utf-8")
+            main=re.search(r"<main\b[^>]*>(.*?)</main>",raw,re.S|re.I)
+            if main:
+                visible=Visible(); visible.feed(main.group(1))
+                if len(" ".join(visible.parts).split())>500: errors.append(f"{p.relative_to(ROOT)}: trust content exceeds editorial budget")
+                if re.search(r"Ostale ocjene ovdje ne navodimo|Other results are not claimed here|Ovo su predloženi zahtjevi isporuke|These are proposed delivery requirements", " ".join(visible.parts), re.I): errors.append(f"{p.relative_to(ROOT)}: internal defensive prose")
     for name in ("llms.txt","lina-chat.js"):
         for issue in issues((ROOT/name).read_text(encoding="utf-8")): errors.append(f"{name}: {issue}")
     if errors:
