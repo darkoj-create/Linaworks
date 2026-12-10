@@ -17,10 +17,12 @@ if sys.argv[1]=="--zap":
     if counts[3]: raise SystemExit(1)
 else:
     s,t=load(sys.argv[1]),load(sys.argv[2])
-    if not isinstance(s.get("results"),list) or "Results" not in t: raise SystemExit("Scanner result incomplete")
+    if not isinstance(s.get("results"),list) or not isinstance(t.get("SchemaVersion"),int) or not t.get("ArtifactType"): raise SystemExit("Scanner result incomplete")
+    targets=t.get("Results") or []
+    if not isinstance(targets,list): raise SystemExit("Invalid Trivy results")
     if s.get("errors"): raise SystemExit("Semgrep reported analysis errors; review privately")
     sev=[r.get("extra",{}).get("severity","").upper() for r in s["results"]]
     high=sum(x in {"ERROR","HIGH","CRITICAL"} for x in sev)
-    findings=[x for r in (t.get("Results") or []) for k in ("Vulnerabilities","Misconfigurations") for x in (r.get(k) or []) if x.get("Severity") in {"HIGH","CRITICAL"}]
-    emit(["## Static security review",f"Semgrep findings: {len(sev)} (high/error: {high})",f"Trivy high/critical findings: {len(findings)}","Review findings in a private environment before release."])
+    findings=[x for r in targets for k in ("Vulnerabilities","Misconfigurations") for x in (r.get(k) or []) if x.get("Severity") in {"HIGH","CRITICAL"}]
+    emit(["## Static security review",f"Semgrep findings: {len(sev)} (high/error: {high})",f"Trivy report targets: {len(targets)}", (f"Trivy high/critical findings: {len(findings)}" if targets else "Trivy: no applicable targets reported; not a vulnerability clearance"),"Review findings in a private environment before release."])
     if high or findings: raise SystemExit(1)
