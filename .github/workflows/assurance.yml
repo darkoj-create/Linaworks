@@ -1,0 +1,61 @@
+name: Security Assurance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    name: Semgrep and Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Static security review
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/lw-assurance"
+          mkdir -p "$report"
+          chmod 777 "$report"
+          docker pull semgrep/semgrep:1.189.0 >/dev/null
+          docker pull aquasec/trivy:0.77.0 >/dev/null
+          docker image inspect --format='{{index .RepoDigests 0}}' semgrep/semgrep:1.189.0 aquasec/trivy:0.77.0
+          docker run --rm -v "$PWD:/src:ro" -v "$report:/reports" semgrep/semgrep:1.189.0 semgrep scan --config p/javascript --metrics=off --disable-version-check --json --output /reports/semgrep.json /src >"$report/semgrep.log" 2>&1 || { echo "::error::Semgrep could not complete; review privately"; exit 1; }
+          docker run --rm -v "$PWD:/src:ro" -v "$report:/reports" aquasec/trivy:0.77.0 fs --scanners vuln,misconfig --severity HIGH,CRITICAL --format json --output /reports/trivy.json /src >"$report/trivy.log" 2>&1 || { echo "::error::Trivy could not complete; review privately"; exit 1; }
+          python3 tools/assurance_summary.py "$report/semgrep.json" "$report/trivy.json"
+  dynamic:
+    name: Isolated ZAP baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Passive DAST on local staged site
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/lw-stage"
+          report="$RUNNER_TEMP/lw-zap"
+          mkdir -p "$stage" "$report"
+          chmod 777 "$report"
+          python3 tools/assurance_stage.py stage "$stage"
+          docker pull python:3.12-alpine >/dev/null
+          docker pull ghcr.io/zaproxy/zaproxy:stable >/dev/null
+          docker image inspect --format='{{index .RepoDigests 0}}' ghcr.io/zaproxy/zaproxy:stable
+          docker network create --internal lw-assurance >/dev/null
+          trap 'docker rm -f lw-stage >/dev/null 2>&1 || true; docker network rm lw-assurance >/dev/null 2>&1 || true' EXIT
+          docker run -d --name lw-stage --network lw-assurance --read-only -v "$stage:/site:ro" python:3.12-alpine python /site/assurance_stage.py >/dev/null
+          sleep 2
+          set +e
+          docker run --rm --network lw-assurance -v "$report:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://lw-stage:8080/hr -m 1 -J zap.json >"$report/zap.log" 2>&1
+          rc=$?
+          set -e
+          if [ "$rc" -gt 2 ] || [ ! -s "$report/zap.json" ]; then echo "::error::ZAP did not complete; review privately"; exit 1; fi
+          python3 tools/assurance_summary.py --zap "$report/zap.json"
