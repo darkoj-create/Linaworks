@@ -88,6 +88,14 @@ def source():
                 assert (ROOT / attrs["src"].lstrip("/")).is_file(), "missing script: " + path
     for path in ["trust.js", "lina-chat.js", "contact.js", "analytics-spatial.js", "visit-analytics.js"] + [str(p.relative_to(ROOT)) for p in list(ROOT.glob("csp-*.js")) + list((ROOT / "hr").glob("csp-*.js"))]:
         js_check((ROOT / path).read_text(encoding="utf-8"))
+    # Shared local typography: verify exact upstream WOFF2 assets and license.
+    import hashlib
+    for filename, expected in (("manrope-latin-wght-normal.woff2","f3122c17df2a36e4971193cc53c1ed8dba44f22f"),("manrope-latin-ext-wght-normal.woff2","e756446ce9e71cd2e935fdcfe742fea67f5531cf")):
+        data=(ROOT/"assets/fonts"/filename).read_bytes()
+        assert data[:4]==b"wOF2", "invalid WOFF2 font"
+        assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==expected, "font differs from reviewed upstream"
+    assert "SIL OPEN FONT LICENSE" in (ROOT/"assets/fonts/OFL-Manrope.txt").read_text()
+    assert '@import url("/typography.css")' in (ROOT/"lina-chat.css").read_text()
     for path in ("contact.html", "hr/contact.html"):
         html = (ROOT / path).read_text(encoding="utf-8")
         assert 'id="inquiry-controls" disabled' in html, "uninitialised form submission guard missing"
