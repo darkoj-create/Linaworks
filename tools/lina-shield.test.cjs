@@ -1,0 +1,10 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const {assess}=require("../api/lina-shield.js");
+const now=Date.parse("2026-12-10T12:00:00Z");
+const run={id:1,status:"completed"};
+const job={id:2,status:"completed",conclusion:"success",completed_at:"2026-12-10T10:00:00Z"};
+test("fresh successful verification",()=>assert.equal(assess(run,job,now).state,"verified"));
+test("failure is never verified",()=>assert.equal(assess(run,{...job,conclusion:"failure"},now).state,"failed"));
+test("expired and future checks are rejected",()=>{assert.equal(assess(run,job,now+37*3600000).state,"stale");assert.equal(assess(run,job,now-3*3600000).state,"stale");});
+test("missing and pending evidence fail closed",()=>{assert.equal(assess(run,null,now).state,"unknown");assert.equal(assess({...run,status:"in_progress"},null,now).state,"pending");assert.equal(assess(run,{...job,status:"in_progress"},now).state,"pending");});
