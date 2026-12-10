@@ -1,2 +1,2 @@
-# Proposed LinaWorks B2B pricing
-Review before merge/publication: verify business registration, applicable tax treatment, capacity, margin and current contact readiness. These are starting prices for tightly bounded scope; not binding quotes. Benchmark: https://performa.hr/cjenik (senior development €70/h, BI/data/AI €80/h); https://sanandreas.hr/hr/cjenik (€40/h plus VAT for custom work). No fintech engagements. No paid services activated.
+# LinaWorks planned 2027 B2B pricing
+56 service lines, 8 categories, 4 featured packages. Informative planned starting prices only, conditional on confirmed registration and small-business VAT exemption. Before activating commercial engagements, verify registration, tax status, employer restrictions, delivery capacity and business mailbox. No checkout, paid services or invoicing activated. The published prices assume bounded scope, separate third-party costs and written acceptance criteria. No fintech engagements.
