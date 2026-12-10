@@ -9,3 +9,6 @@ This is a point-in-time check from one runner, not continuous or global assuranc
 Inventory cryptographic use and data longevity; prioritise sensitive long-lived data. Use well-maintained platform implementations, authenticated encryption such as AES-256-GCM when appropriate, managed and rotatable keys, least privilege and MFA. Assess supported hybrid key exchange on each applicable connection; verify real negotiations and interoperability before enabling mandatory PQ modes. Never design proprietary cryptographic algorithms. Document exceptions, migration dependencies and signed evidence in the project Security & Data Passport.
 
 Reference: [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final).
+
+## Public badge
+The first-party /api/lina-shield endpoint reads the latest eligible main-branch workflow and its named TLS job from the public GitHub API. It does not forward visitor metadata or use credentials. The badge defaults to unavailable; a successful job expires after 36 hours. Failed, pending, missing and stale evidence are not labelled verified. The endpoint caches for five minutes and uses normal platform function allowances; upstream limits or errors show unavailable. The UI refreshes every five minutes and when a tab becomes visible. This is periodic evidence, not live monitoring or third-party certification.

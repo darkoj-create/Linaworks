@@ -19,7 +19,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate code and configuration
-        run: python3 tools/trust_verify.py source
+        run: |
+          python3 tools/trust_verify.py source
+          node --check lina-shield.js
+          node --test tools/lina-shield.test.cjs
   secrets:
     name: Secret scanning
     runs-on: ubuntu-latest
