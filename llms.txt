@@ -19,7 +19,7 @@
 - [Contact](https://lina-works.eu/contact)
 - [Privacy](https://lina-works.eu/privacy)
 
-Public demos use synthetic data, not live customer systems. Contact: hello@lina-works.eu. The site assistant provides prepared guidance and is not connected to a live AI model.
+Public demos use synthetic data, not live customer systems. Contact: https://lina-works.eu/contact. The site assistant provides prepared guidance and is not connected to a live AI model.
 
 ## Security and transparency
 - [Trust Center](https://lina-works.eu/trust)
@@ -31,7 +31,7 @@ Public demos use synthetic data, not live customer systems. Contact: hello@lina-
 - [Power BI consulting](https://lina-works.eu/power-bi-consulting)
 - [Business process automation](https://lina-works.eu/business-automation)
 
-Croatian versions are available under /hr/. Business mailbox setup is pending; use the contact page for the current contact route.
+Croatian versions are available under /hr/.
 
 ## Free business resources
 - [Automation ROI calculator](https://lina-works.eu/automation-calculator) — illustrative capacity and payback model, no registration.
@@ -41,4 +41,4 @@ Croatian versions are available under /hr/. Business mailbox setup is pending; u
 ## Planned 2027 service pricing
 - [Croatian pricing](https://lina-works.eu/hr/cjenik)
 - [English pricing](https://lina-works.eu/pricing)
-Indicative B2B starting prices, subject to registration, tax status and written scope. No active checkout.
+Indicative B2B starting prices; final scope, price and applicable taxes are agreed in a written quote.

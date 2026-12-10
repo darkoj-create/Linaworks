@@ -21,6 +21,8 @@ jobs:
       - name: Validate code and configuration
         run: |
           python3 tools/trust_verify.py source
+          python3 tools/public_copy_check.py
+          node --check pricing.js
           node --check lina-shield.js
           node --test tools/lina-shield.test.cjs tools/visit-analytics.test.cjs
   secrets:

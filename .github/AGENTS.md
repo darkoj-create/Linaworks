@@ -1,0 +1,5 @@
+# Owner's editorial release rule
+All public pages, script-generated user-facing strings, metadata and translations must be finished, concise, precise and useful to a prospective client. Lead with the offer, value, evidence and next step. Prefer one CTA per section and progressive disclosure.
+Never publish AI instructions, suggestions, drafting notes, TODOs, unfinished placeholders, internal setup status, deployment notes or private planning. Keep these out of the public website and do not link internal checklists or templates. 
+Accurate demo labels, dated evidence, material limitations, privacy and legal information must remain. Never claim an unconfirmed registration, mailbox, tax exemption, certificate or feature. Provide a usable contact alternative without exposing setup notes.
+Review the complete changed public surface, HR/EN consistency and mobile/desktop rendering. Run the editorial guard and existing CI before production. A passing lint is not a substitute for editorial review.
