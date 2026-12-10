@@ -23,8 +23,9 @@ jobs:
           python3 tools/trust_verify.py source
           python3 tools/public_copy_check.py
           node --check pricing.js
+          node --check ai-readiness.js
           node --check lina-shield.js
-          node --test tools/lina-shield.test.cjs tools/visit-analytics.test.cjs
+          node --test tools/lina-shield.test.cjs tools/visit-analytics.test.cjs tools/ai-readiness.test.cjs
   secrets:
     name: Secret scanning
     runs-on: ubuntu-latest
