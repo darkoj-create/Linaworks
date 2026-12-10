@@ -34,6 +34,8 @@ Public demos use synthetic data, not live customer systems. Contact: https://lin
 Croatian versions are available under /hr/.
 
 ## Free business resources
+- [Lina BI Check](https://lina-works.eu/bi-check) — browser-only reporting and data quality self-assessment.
+- [Lina BI Check (HR)](https://lina-works.eu/hr/bi-check)
 - [Lina AI Readiness](https://lina-works.eu/ai-readiness) — local, indicative process-readiness self-assessment; no registration.
 - [Lina AI Readiness (HR)](https://lina-works.eu/hr/ai-readiness)
 - [Automation ROI calculator](https://lina-works.eu/automation-calculator) — illustrative capacity and payback model, no registration.
