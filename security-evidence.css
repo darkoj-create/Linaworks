@@ -1,1 +1,26 @@
 .lw-external-evidence .lw-proof-intro{max-width:60ch;color:#bac2ce;margin:0 0 24px}.lw-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.lw-proof-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,3vw,34px);border:1px solid #525c57;border-radius:16px;background:radial-gradient(ellipse at 8% 0%,#263b30 0%,#1d2525 38%,#15181d 80%);box-shadow:inset 0 1px 0 #ffffff12}.lw-proof-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b8d7c4}.lw-proof-provider{font-size:10px;font-weight:750;letter-spacing:.13em;color:#b6c4ce;line-height:1.5}.lw-proof-grade{font-family:var(--lw-font);font-weight:780;line-height:1.1;font-size:clamp(64px,8vw,100px);letter-spacing:-.08em;color:#c6ebd3;margin:15px 0 12px}.lw-proof-grade span{font-size:.64em;vertical-align:top;letter-spacing:0}.lw-external-evidence .lw-proof-card h3{margin:0 0 7px;font-size:clamp(19px,2.4vw,27px);line-height:1.25;color:#eff4f1}.lw-proof-metric{font-size:14px;color:#d4e4da;margin:0 0 8px}.lw-proof-date{font-size:12px;color:#bec6cf;margin:auto 0 14px;padding-top:10px;font-variant-numeric:tabular-nums}.lw-proof-links{display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid #aebfb12b;padding-top:8px}.lw-proof-links a{font-size:13px;font-weight:650;color:#d5e5dd;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}.lw-proof-tls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px;border:1px solid #444d58;border-radius:16px;padding:clamp(18px,3vw,28px);background:#191f26;margin:18px 0 24px}.lw-proof-tls h3{margin:6px 0;font-size:clamp(19px,2.5vw,25px)}.lw-proof-tls p{font-size:13px;color:#c8ced8;margin:0}.lw-proof-tls .ls-full{margin:0;max-width:none;padding:14px;min-width:0}.lw-proof-tls .ls-full .ls-icon img{width:44px;height:44px}.lw-proof-tls .ls-full .ls-copy strong{font-size:17px}.lw-proof-tls .ls-full .ls-meta,.lw-proof-tls .ls-full .ls-status{font-size:11px}@media(max-width:640px){.lw-proof-grid{grid-template-columns:1fr;gap:12px}.lw-proof-card{padding:20px}.lw-proof-grade{font-size:64px;margin:10px 0}.lw-proof-tls{grid-template-columns:1fr;gap:12px;padding:17px}}
+/* Three distinct evidence identities; shared spacing and typography. */
+.lw-proof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lw-proof-card{padding:clamp(16px,2.1vw,25px);overflow:hidden}
+.lw-proof-headers{background:radial-gradient(ellipse at 12% 0%,#2c4436 0%,#1b2b25 40%,#151b1a 85%);border-color:#526c59}
+.lw-proof-headers .lw-proof-grade{font-size:clamp(66px,6.8vw,94px)}
+.lw-proof-mdn{background:radial-gradient(ellipse at 90% 0%,#30354b 0%,#202638 40%,#161a22 85%);border-color:#555f7b}
+.lw-proof-mdn .lw-proof-top,.lw-proof-mdn .lw-proof-grade,.lw-proof-mdn .lw-proof-links a{color:#c8d7ff}
+.lw-mdn-grade{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 10px}
+.lw-mdn-grade .lw-proof-grade{font-size:clamp(52px,5.1vw,76px);margin:0}
+.lw-mdn-score{border-left:1px solid #7181aa66;padding-left:12px;color:#d9e3ff;line-height:1.15;display:grid;gap:3px}
+.lw-mdn-score strong{font-size:clamp(22px,2.6vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.lw-mdn-score small{font-size:11px;color:#b9c5e0}
+.lw-mdn-ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:0 0 14px}
+.lw-mdn-ticks i{display:block;height:4px;background:#a9bced;border-radius:1px}
+.lw-proof-ssl{background:radial-gradient(ellipse at 100% 0%,#423c30 0%,#292821 40%,#1a1b1e 85%);border-color:#6b6252}
+.lw-proof-ssl .lw-proof-top,.lw-proof-ssl .lw-proof-links a{color:#e4d8bd}
+.lw-ssl-grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 12px}
+.lw-ssl-grades>div{display:grid;gap:6px;min-width:0;padding:12px 8px;border:1px solid #b7a68844;border-radius:8px;background:#b8a78909;text-align:center}
+.lw-ssl-grades strong{font-size:clamp(38px,4vw,62px);line-height:1.05;color:#f0dfb8;font-weight:780;letter-spacing:-.07em}
+.lw-ssl-grades strong span{font-size:.64em;vertical-align:top}
+.lw-ssl-grades small{font-size:9px;color:#d3c7b2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lw-proof-card .lw-proof-provider{letter-spacing:.1em}
+.lw-proof-tls{background:radial-gradient(ellipse at 0% 50%,#26323a 0%,#1a222a 55%,#161b21 100%);border-color:#465963}
+@media(max-width:1000px){.lw-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lw-proof-grid{grid-template-columns:1fr}.lw-mdn-score strong{font-size:34px}.lw-mdn-grade .lw-proof-grade{font-size:64px}.lw-ssl-grades strong{font-size:56px}.lw-ssl-grades small{font-size:11px}}
