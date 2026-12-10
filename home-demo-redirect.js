@@ -1,0 +1,1 @@
+(()=>{"use strict";const legacy=new Map([["#details-lab",""],["#demo","#demo"],["#integration","#integration"],["#analytics-cockpit","#demo"]]);function redirect(){if(!legacy.has(location.hash))return;location.replace((document.documentElement.lang==="hr"?"/hr/demos":"/demos")+legacy.get(location.hash));}window.addEventListener("hashchange",redirect);redirect();})();

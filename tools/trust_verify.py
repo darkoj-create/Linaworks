@@ -77,8 +77,13 @@ def source():
         assert "/lina-chat.js" in html, "chat script missing"
         if path.endswith("index.html"):
             assert "/assets/lina-hero-friendly.webp" in html, "brand asset missing"
-            assert "int-period" in page.ids, "integration demo missing"
+            assert "int-period" not in page.ids and "analytics-cockpit" not in page.ids, "simulation must be on dedicated demo route"
+            assert html.count("data-lina-shield data-state=")==1, "duplicate shield"
+            assert "growth-home-title" not in html, "duplicate tool block"
             assert any(a.get("type") == "application/ld+json" for a, _ in page.scripts), "metadata missing"
+        if path.endswith("demos.html"):
+            assert {"int-period","analytics-cockpit","demo","integration"}.issubset(page.ids), "demo functionality missing"
+            assert "<noscript>" in html and "analytics-cockpit.js" in html
         for attrs, body in page.scripts:
             if attrs.get("type") == "application/ld+json":
                 json.loads(body)
@@ -90,6 +95,7 @@ def source():
         js_check((ROOT / path).read_text(encoding="utf-8"))
     # Compact navigation preserves direct access and optional content in both languages.
     js_check((ROOT / "compact-ui.js").read_text(encoding="utf-8"))
+    js_check((ROOT / "home-demo-redirect.js").read_text(encoding="utf-8"))
     for prefix in ("", "hr/"):
         home=(ROOT / (prefix+"index.html")).read_text(encoding="utf-8")
         trust=(ROOT / (prefix+"trust.html")).read_text(encoding="utf-8")
