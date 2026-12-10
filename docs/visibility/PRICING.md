@@ -1,0 +1,2 @@
+# LinaWorks planned 2027 B2B pricing
+56 service lines, 8 categories, 4 featured packages. Informative planned starting prices only, conditional on confirmed registration and small-business VAT exemption. Before activating commercial engagements, verify registration, tax status, employer restrictions, delivery capacity and business mailbox. No checkout, paid services or invoicing activated. The published prices assume bounded scope, separate third-party costs and written acceptance criteria. No fintech engagements.

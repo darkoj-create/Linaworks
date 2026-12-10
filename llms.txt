@@ -37,3 +37,8 @@ Croatian versions are available under /hr/. Business mailbox setup is pending; u
 - [Automation ROI calculator](https://lina-works.eu/automation-calculator) — illustrative capacity and payback model, no registration.
 - [Practical business guides](https://lina-works.eu/insights) — reporting, responsible AI and automation.
 - [Croatian resources](https://lina-works.eu/hr/insights)
+
+## Planned 2027 service pricing
+- [Croatian pricing](https://lina-works.eu/hr/cjenik)
+- [English pricing](https://lina-works.eu/pricing)
+Indicative B2B starting prices, subject to registration, tax status and written scope. No active checkout.
