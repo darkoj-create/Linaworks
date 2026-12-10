@@ -9,3 +9,5 @@ Do not publish defensive prose listing things not checked, missing certification
 Brand positioning: LinaWorks is a Business Technology Studio, not primarily a software development studio. Lead with business outcomes, analytics, AI, automation, integrations and custom software. Use the same English brand descriptor in HR and EN; explain it in the local language. Keep service-specific SEO titles and navigation concise.
 
 Security evidence cards: use dated actual scores from independent providers or successful test logs. Keep provider ratings distinct from certifications. Never present unverified controls as implemented, or historical results as live status. Preserve compact homepage evidence and the project-wide security approach.
+
+Use the Security Assurance Program (docs/SECURITY-ASSURANCE.md) for all projects. Never store actual client risk registers or security findings in the public repository. Report only scoped, dated evidence. Booking links must reference an active, verified event type and actual host availability.

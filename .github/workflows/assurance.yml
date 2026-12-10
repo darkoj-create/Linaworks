@@ -1,0 +1,61 @@
+name: Security Assurance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    name: Semgrep and Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Static security review
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/lw-assurance"
+          mkdir -p "$report"
+          chmod 777 "$report"
+          docker pull semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40 >/dev/null
+          docker pull aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 >/dev/null
+          docker image inspect --format='{{index .RepoDigests 0}}' semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40 aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          docker run --rm -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src -v "$PWD:/src:ro" -v "$report:/reports" semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40 semgrep scan --config p/javascript --no-git-ignore --include '*.js' --include '*.cjs' --metrics=off --disable-version-check --json --output /reports/semgrep.json /src >"$report/semgrep.log" 2>&1 || { echo "::error::Semgrep could not complete; review privately"; exit 1; }
+          docker run --rm -v "$PWD:/src:ro" -v "$report:/reports" aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 fs --scanners vuln,misconfig --severity HIGH,CRITICAL --format json --output /reports/trivy.json /src >"$report/trivy.log" 2>&1 || { echo "::error::Trivy could not complete; review privately"; exit 1; }
+          python3 tools/assurance_summary.py "$report/semgrep.json" "$report/trivy.json"
+  dynamic:
+    name: Isolated ZAP baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Passive DAST on local staged site
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/lw-stage"
+          report="$RUNNER_TEMP/lw-zap"
+          mkdir -p "$stage" "$report"
+          chmod 777 "$report"
+          python3 tools/assurance_stage.py stage "$stage"
+          docker pull python:3.12-alpine >/dev/null
+          docker pull ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c >/dev/null
+          docker image inspect --format='{{index .RepoDigests 0}}' ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+          docker network create --internal lw-assurance >/dev/null
+          trap 'docker rm -f lw-stage >/dev/null 2>&1 || true; docker network rm lw-assurance >/dev/null 2>&1 || true' EXIT
+          docker run -d --name lw-stage --network lw-assurance --read-only -v "$stage:/site:ro" python:3.12-alpine python /site/assurance_stage.py >/dev/null
+          sleep 2
+          set +e
+          docker run --rm --network lw-assurance -v "$report:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c zap-baseline.py -t http://lw-stage:8080/hr -m 1 -J zap.json >"$report/zap.log" 2>&1
+          rc=$?
+          set -e
+          if [ "$rc" -gt 2 ] || [ ! -s "$report/zap.json" ]; then echo "::error::ZAP did not complete; review privately"; exit 1; fi
+          python3 tools/assurance_summary.py --zap "$report/zap.json"

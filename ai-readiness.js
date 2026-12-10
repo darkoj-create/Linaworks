@@ -12,6 +12,7 @@ function assess(answers,risk){
  return {score,stage,priorities};
 }
 if(typeof module==="object"&&module.exports){module.exports={assess};return;}
+window.LinaReadiness={assess,labels};
 const form=document.getElementById("readiness-form");if(!form)return;
 const by=id=>document.getElementById(id);
 const hr=document.documentElement.lang==="hr",t=labels[hr?"hr":"en"];
