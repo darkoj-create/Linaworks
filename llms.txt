@@ -32,3 +32,8 @@ Public demos use synthetic data, not live customer systems. Contact: hello@lina-
 - [Business process automation](https://lina-works.eu/business-automation)
 
 Croatian versions are available under /hr/. Business mailbox setup is pending; use the contact page for the current contact route.
+
+## Free business resources
+- [Automation ROI calculator](https://lina-works.eu/automation-calculator) — illustrative capacity and payback model, no registration.
+- [Practical business guides](https://lina-works.eu/insights) — reporting, responsible AI and automation.
+- [Croatian resources](https://lina-works.eu/hr/insights)
