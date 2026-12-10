@@ -1,0 +1,1 @@
+(()=>{"use strict";function reveal(){const id=location.hash.slice(1);if(!/^price-[1-8]$/.test(id))return;const el=document.getElementById(id);if(el instanceof HTMLDetailsElement){el.open=true;el.scrollIntoView({block:"start"});}}window.addEventListener("hashchange",reveal);reveal();})();
