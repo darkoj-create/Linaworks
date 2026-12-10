@@ -11,7 +11,8 @@
     for (const badge of badges) {
       badge.dataset.state = state;
       badge.querySelector("[data-ls-status]").textContent = labels[state];
-      badge.querySelector("[data-ls-date]").textContent = Number.isFinite(timestamp) ? " · " + new Intl.DateTimeFormat(hr?"hr-HR":"en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(timestamp)+" UTC" : "";
+      const date = badge.querySelector("[data-ls-date]");
+      if (date) date.textContent = Number.isFinite(timestamp) ? " · " + new Intl.DateTimeFormat(hr?"hr-HR":"en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(timestamp)+" UTC" : "";
       if (badge.classList.contains("ls-full") && /^https:\/\/github\.com\/darkoj-create\/Linaworks\/actions\/runs\/\d+\/job\/\d+$/.test(data.evidence || "")) badge.href = data.evidence;
     }
   }

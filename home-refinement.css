@@ -1,0 +1,17 @@
+/* First screen: services, conversion, then a compact verification link. */
+.intro .lina-landscape-hero .intro-copy h1{margin-bottom:16px}
+.intro .lina-landscape-hero .intro-copy>p{margin:0 0 22px;max-width:43ch;line-height:1.55}
+.intro .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro .hero-actions a{width:auto;min-height:46px;justify-content:center;text-align:center;padding:11px 20px;line-height:1.25;font-size:14px}
+.intro .ls-hero-inline{display:inline-flex!important;align-items:center;gap:8px;width:auto;max-width:100%;margin:16px 0 0;padding:4px 0;border:0!important;border-radius:0;background:transparent;box-shadow:none;text-decoration:none!important;min-height:44px}
+.intro .ls-hero-inline:hover{transform:none;color:white}
+.intro .ls-hero-inline .ls-icon img{width:28px;height:28px}
+.intro .ls-hero-inline .ls-copy{display:grid;gap:2px}
+.intro .ls-hero-inline .ls-brand{font-size:9px;letter-spacing:.13em;color:#a6b8c2}
+.intro .ls-hero-inline .ls-status{font-size:11px;line-height:1.25}
+.intro .ls-hero-inline .ls-dot{width:6px;height:6px;animation:none!important;box-shadow:none!important}
+.intro .ls-hero-inline .ls-arrow{font-size:13px;margin-left:4px}
+.intro .ls-hero-inline:focus-visible{outline:2px solid #d5deff;outline-offset:3px}
+@media(min-width:861px){.intro .lina-landscape-hero{min-height:410px}}
+@media(max-width:860px){.intro .lina-landscape-hero{padding-block:20px 4px;gap:0}.intro .lina-landscape-hero .intro-copy{padding:0;max-width:none}.intro .lina-landscape-hero .intro-copy h1{font-size:clamp(34px,8.5vw,53px);line-height:1.05;margin:0 0 12px}.intro .lina-landscape-hero .intro-copy>p{font-size:15px;line-height:1.5;margin:0 0 18px}.intro .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.intro .hero-actions a{width:100%;padding:10px 8px;min-height:44px;font-size:12px}.intro .ls-hero-inline{margin-top:10px;padding-block:0;min-height:44px}.intro .lina-landscape{margin-top:0;aspect-ratio:16/8.6}.intro .lina-landscape img{object-position:88% 58%}}
+@media(max-width:340px){.intro .hero-actions{grid-template-columns:1fr}}
