@@ -88,6 +88,19 @@ def source():
                 assert (ROOT / attrs["src"].lstrip("/")).is_file(), "missing script: " + path
     for path in ["trust.js", "lina-chat.js", "contact.js", "analytics-spatial.js", "visit-analytics.js"] + [str(p.relative_to(ROOT)) for p in list(ROOT.glob("csp-*.js")) + list((ROOT / "hr").glob("csp-*.js"))]:
         js_check((ROOT / path).read_text(encoding="utf-8"))
+    # Compact navigation preserves direct access and optional content in both languages.
+    js_check((ROOT / "compact-ui.js").read_text(encoding="utf-8"))
+    for prefix in ("", "hr/"):
+        home=(ROOT / (prefix+"index.html")).read_text(encoding="utf-8")
+        trust=(ROOT / (prefix+"trust.html")).read_text(encoding="utf-8")
+        for slug in ("bi-check","ai-readiness","automation-calculator"):
+            route=("/hr/" if prefix else "/")+slug
+            assert 'href="'+route+'"' in home, "business tool missing from home"
+        assert 'class="lw-compact-trust"' in trust and 'id="privacy-engineering"' in trust
+        assert 'id="agentforce-safety"' in trust and 'id="quality-title"' in trust
+        assert '216.198.79.65' in trust and '64.29.17.1' in trust
+        assert 'class="lw-control-tile"' in trust and 'class="lw-disclosure"' in trust
+        assert '/compact-ui.css' in home and '/compact-ui.css' in trust
     # Shared local typography: verify exact upstream WOFF2 assets and license.
     import hashlib
     for filename, expected in (("manrope-latin-wght-normal.woff2","f3122c17df2a36e4971193cc53c1ed8dba44f22f"),("manrope-latin-ext-wght-normal.woff2","e756446ce9e71cd2e935fdcfe742fea67f5531cf")):
