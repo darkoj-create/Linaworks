@@ -1,0 +1,55 @@
+.geo {color:#ebeff3;padding-block:clamp(24px,4vw,60px);--gold:#edb759;--ice:#94c5da}
+.geo-top,.geo-pilot{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin-bottom:28px}
+.geo-lead>a,.geo small,.geo p{color:#bdcad3;font-size:15px;line-height:1.55}
+.geo-lead>a{display:inline-block;font-size:13px;text-decoration:none;padding:9px 0}
+.geo-lead>a:hover{text-decoration:underline}
+.geo h1{font-size:clamp(54px,6.6vw,92px);font-weight:550;letter-spacing:-.065em;line-height:1;margin:18px 0;color:#f5f6f7}
+.geo h2{font-size:clamp(23px,2.4vw,34px);line-height:1.14;letter-spacing:-.035em;margin:0;max-width:23ch}
+.geo p{margin:12px 0 18px;max-width:70ch}
+.geo-options{display:flex;gap:7px;flex-wrap:wrap}
+.geo button{cursor:pointer;background:#1f272e;border:1px solid #53616b;border-radius:8px;padding:10px 13px;color:#e3eaf0;font:inherit;font-size:14px;min-height:44px}
+.geo button:hover,.geo button[aria-pressed=true]{background:var(--gold);color:#161a20;border-color:var(--gold)}
+.geo-note{border-left:2px solid var(--gold);padding-left:16px;margin-top:24px;min-height:112px}
+.geo-note strong,.geo-read b:first-of-type{color:var(--gold)}
+.geo-note p{font-size:14px;margin:6px 0}
+.geo figure{margin:0;padding:clamp(14px,2vw,28px);border:1px solid #53616b;border-radius:15px;background:radial-gradient(ellipse at top right,#273742,#141b22 70%);box-shadow:0 16px 42px #0003}
+.geo figcaption,.geo-read{display:flex;justify-content:space-between;font:13px/1.5 ui-monospace,monospace;gap:6px;flex-wrap:wrap}
+.geo figcaption{color:#c3d0db}
+.geo #plot{display:block;width:100%;height:auto;fill:#bac6cf;font:12px ui-monospace,monospace;margin:14px 0}
+.geo-read{border-top:1px solid #485762;padding:14px 0 3px;font-size:15px}
+.geo-read b:last-child{color:var(--ice)}
+.geo small{font-size:13px;display:block}
+.geo details{border-top:1px solid #424952;padding:0 0 4px}
+.geo details[open]{padding-bottom:22px}
+.geo summary{font-size:clamp(16px,1.6vw,21px);cursor:pointer;padding:18px 0;font-weight:600}
+.geo summary::marker{color:var(--gold)}
+.geo-fields{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
+.geo label{font-size:14px}
+.geo input{display:block;width:100%;margin-top:7px;border:1px solid #687984;background:#171e24;border-radius:6px;padding:12px;color:#fff;font-size:16px}
+.geo output{display:block;color:var(--gold);font-size:21px;margin:20px 0 6px}
+.geo-pilot{grid-template-columns:1fr auto;border-top:1px solid #424952;padding-top:32px;margin:0}
+.geo-pilot h2{max-width:32ch}
+.geo :focus-visible{outline:2px solid #a7e8f7;outline-offset:3px}
+@media(max-width:850px){
+.geo-top,.geo-pilot{grid-template-columns:minmax(0,1fr);gap:18px}
+.geo-pilot a{justify-self:start}
+.geo-note{min-height:0;margin-top:15px}
+.geo-fields{grid-template-columns:1fr 1fr}
+.geo button{padding:9px 7px;font-size:13px}
+.geo-read,.geo figcaption{font-size:12px}
+.geo #plot{font-size:14px}
+.geo h1{margin:10px 0}
+}
+body.geolog header .links a.contact-link{color:#14181e!important}
+.geo .geo-cta{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#d0e2ed;text-decoration:none}
+.geo .geo-cta:hover{text-decoration:underline}
+.geo-pilot{scroll-margin-top:100px}
+/* GeoLog product identity */
+.geo h1{width:min(77%,345px);margin:18px 0 30px}
+.geo h1 img{display:block;width:100%;height:auto}
+.geo figure{background:linear-gradient(135deg,#1b242c,#10151a);border-color:#44545e}
+.geo figcaption span{display:inline-flex;align-items:center;gap:8px}
+.geo-pilot{position:relative;padding-bottom:90px;isolation:isolate}
+.geo-pilot:after{content:"";position:absolute;inset:auto 0 0;height:72px;background:url('/assets/geolog-strata.svg') center/100% 100% no-repeat;z-index:-1}
+@media(max-width:850px){.geo h1{margin:10px 0 20px;width:min(78%,296px)}}
+.geo figcaption img{width:20px;height:20px;flex:none}

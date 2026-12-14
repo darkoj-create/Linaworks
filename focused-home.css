@@ -10,3 +10,118 @@
 .lw-demo-preview-visual{min-width:0;transform:perspective(900px) rotateY(-5deg);filter:drop-shadow(0 10px 12px #0006)}.lw-demo-preview-visual img{display:block;width:100%;height:auto;border-radius:7px;border:1px solid #53616d}.lw-demo-preview-visual small{display:block;text-align:right;font-size:10px;color:#b8c5ce;margin-top:5px}
 .lw-demo-page .lw-demo-intro{padding-block:clamp(26px,5vw,58px)}.lw-demo-intro h1{font-size:clamp(36px,5vw,66px);line-height:1.05;letter-spacing:-.05em;max-width:18ch;margin:12px 0}.lw-demo-intro>p:not(.eyebrow){color:#c3ccd4;max-width:58ch;line-height:1.5}.lw-demo-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lw-demo-page .lab{padding-block:18px 30px}.lw-demo-page .secondary-demo{max-width:1120px;margin:12px auto;padding:0 4%}.lw-demo-page .secondary-demo>summary{border:1px solid #56616c;border-radius:9px;background:#202630}.lw-demo-page .lw-demo-end{padding-block:26px 40px}.lw-demo-end h2{font-size:clamp(23px,3vw,32px);margin:0 0 12px}
 @media(max-width:640px){.lw-demo-preview-card{grid-template-columns:1fr;gap:12px;padding:16px}.lw-demo-preview-visual{transform:none;max-width:360px}.lw-demo-preview-visual img{aspect-ratio:16/9;object-fit:cover;object-position:top}.lw-demo-preview-copy p{font-size:13px;margin-bottom:8px}.lw-demo-page .secondary-demo{margin-inline:4%;padding:0}.lw-demo-page .lw-demo-intro{padding-block:24px}}
+.lw-inline-action img[src="/assets/geolog-mark.svg"]{width:23px;height:23px;flex:none;vertical-align:middle}
+
+/* GeoLog product feature */
+header nav a.geo-entry{color:#efbd71!important;font-weight:650}
+.intro .geo-feature{padding-block:12px 24px}
+.intro .geo-showcase{
+ display:flex;align-items:center;isolation:isolate;position:relative;
+ overflow:hidden;border-radius:16px;border:1px solid #66533d;
+ background:linear-gradient(112deg,#181b20,#090a0b 55%);
+ color:#f8f6f0;text-decoration:none;text-align:left;
+}
+.geo-showcase .geo-earth{
+ position:absolute;z-index:-1;right:-2%;top:0;width:67%;height:100%;
+ object-fit:cover;object-position:49% 55%;
+ mask-image:linear-gradient(90deg,transparent,#000 29%);
+}
+.geo-showcase .geo-offer{padding:clamp(22px,2.4vw,36px) 0 clamp(22px,2.4vw,36px) 3.6%;width:45%}
+.geo-offer .geo-lockup{display:block;width:min(78%,300px);height:auto}
+.intro .geo-offer h2{
+ font:inherit;font-weight:530;font-size:clamp(20px,1.8vw,28px);
+ line-height:1.16;letter-spacing:-.03em;color:#f6f3ed;
+ margin:18px 0 20px;max-width:26ch;text-wrap:balance;
+}
+.geo-offer span{display:inline-flex;align-items:center;gap:14px;min-height:44px;background:#edb759;color:#181411;padding:11px 18px;font-size:15px;line-height:1.25;font-weight:700;border-radius:8px}
+.geo-showcase:hover span{background:#ffcf80}
+.geo-showcase:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .geo-earth,.geo-offer svg{transition:transform .65s ease}
+ .geo-showcase:hover .geo-earth{transform:scale(1.035)}
+ .geo-showcase:hover svg{transform:translateX(4px)}
+}
+@media(max-width:720px){
+ .intro .geo-showcase{flex-direction:column-reverse;background:#0d0f12}
+ .geo-showcase .geo-earth{position:static;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 22%);margin-top:-10px}
+ .geo-showcase .geo-offer{width:100%;padding:20px 20px 10px}
+ .geo-offer .geo-lockup{width:min(77%,240px)}
+ .intro .geo-offer h2{margin:12px 0 16px}
+}
+header .links a.contact-link{color:#15191e!important}
+
+/* Each panel contributes to a stable shared height. */
+.reel-window{display:grid;touch-action:pan-y pinch-zoom}
+.intro .reel-window .geo-showcase{grid-area:1/1;display:flex!important;min-width:0;border-color:var(--tone,#66533d);border-radius:16px 16px 0 0;border-bottom:0}
+.reel-window .geo-showcase[hidden]{visibility:hidden;pointer-events:none;opacity:0}
+[data-product=bi]{--slide-color:#ffd35b;--tone:#725d2b}
+[data-product=crm]{--slide-color:#81d1ff;--tone:#345d78}
+[data-product=moody]{--slide-color:#7ce6ce;--tone:#36635e}
+[data-product=gekko]{--slide-color:#e7d2b6;--tone:#706354}
+.geo-showcase:not([data-product=geolog]) .geo-earth{
+ right:0;top:0;width:58%;height:100%;object-fit:contain;object-position:center;
+ mask-image:linear-gradient(90deg,transparent,#000 17%,#000 85%,transparent)
+}
+.geo-showcase .reel-title{font-size:clamp(42px,5vw,70px);font-weight:680;line-height:1.04;letter-spacing:-.055em;color:#f6f7fa}
+.reel-title small{display:block;color:var(--slide-color);font:600 12px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase;margin-top:10px}
+[data-product=gekko] .reel-title{font-family:Georgia,serif;font-weight:400;letter-spacing:.035em}
+[data-product=moody] .reel-title{color:#99f2db}
+.geo-showcase .geo-offer span{background:var(--slide-color,#edb759)}
+.geo-showcase:hover .geo-offer span{filter:brightness(1.09)}
+.geo-showcase:focus-visible{outline-offset:-4px}
+.reel-controls:not([hidden]),.reel-names{display:flex;align-items:center}
+.reel-controls{padding:3px 12px;border:1px solid #393e46;background:#14171c;border-radius:0 0 16px 16px}
+.reel-names{flex:1;justify-content:center;gap:clamp(4px,2vw,34px)}
+.reel-controls button{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;color:#c0c7d1;min-width:44px;min-height:44px;font:550 14px/1 system-ui;padding:0 12px;cursor:pointer;position:relative}
+.reel-controls button:hover{background:#242932;color:#fff}
+.reel-controls button:focus-visible{outline:2px solid #f6d69d}
+.reel-controls button[aria-pressed=true]{color:#fff}
+.reel-controls button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 10% -3px;height:3px;border-radius:3px;background:#edb759}
+.reel-controls [data-choice="1"][aria-pressed=true]::after{background:#ffd35b}
+.reel-controls [data-choice="2"][aria-pressed=true]::after{background:#81d1ff}
+.reel-controls [data-choice="3"][aria-pressed=true]::after{background:#7ce6ce}
+.reel-controls [data-choice="4"][aria-pressed=true]::after{background:#e7d2b6}
+[data-paused=true] path:first-child,[data-paused=false] path:last-child{display:none}
+.reel-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){
+ .reel-window .geo-showcase:not([hidden]) .geo-offer{animation:reel-copy .45s ease-out}
+ .reel-window .geo-showcase:not([hidden]) img.geo-earth{animation:reel-photo .65s ease-out}
+ @keyframes reel-copy{from{opacity:0;transform:translateY(7px)}}
+ @keyframes reel-photo{from{opacity:.15;transform:translateX(20px)}}
+}
+@media(max-width:720px){
+ .intro .reel-window .geo-showcase{justify-content:space-between}
+ .geo-showcase .geo-earth,.geo-showcase:not([data-product=geolog]) .geo-earth{margin:0;width:100%;height:clamp(155px,48vw,248px);mask-image:linear-gradient(transparent,#000 13%)}
+ .geo-showcase .geo-earth{object-fit:cover}
+ .geo-offer .reel-title{font-size:clamp(36px,10vw,52px)}
+ .reel-title small{font-size:10px;margin-top:6px}
+ .geo-offer span{font-size:14px;padding:10px 12px;gap:6px}
+ .reel-controls:not([hidden]){display:grid;grid-template-columns:1fr 52px 1fr;padding:0 5px}
+ .reel-names{grid-row:1;grid-column:1/-1;justify-content:space-evenly;gap:0;flex-wrap:wrap}
+ .reel-names button{font-size:clamp(10px,2.95vw,14px);padding:0 3px}
+ .reel-controls button[aria-pressed=true]::after{bottom:0}
+ [data-move=back]{justify-self:end}
+ [data-move=next]{grid-column:3;grid-row:2;justify-self:start}
+}
+@media(max-width:720px){
+ body:has(.reel-controls.near-chat) #lina-chat-launcher:not([aria-expanded=true]){max-width:49px;overflow:hidden;padding:5px}
+ body:has(.reel-controls.near-chat) #lina-chat-launcher:not([aria-expanded=true])>span:nth-child(2){display:none}
+}
+[data-product=sov-app]{--slide-color:#ffaf63;--tone:#68482a}
+[data-product=sov-web]{--slide-color:#7fe3ff;--tone:#225565}
+.reel-window [data-product^=sov] .geo-earth{object-fit:cover}
+.reel-names{gap:clamp(0px,1vw,12px)}
+.reel-controls [data-choice="5"][aria-pressed=true]::after{background:#ffaf63}
+.reel-controls [data-choice="6"][aria-pressed=true]::after{background:#7fe3ff}
+@media(max-width:1100px){.reel-names button{font-size:12px;padding:0 6px}}
+@media(max-width:890px){
+ .reel-controls:not([hidden]){display:grid;grid-template-columns:1fr 52px 1fr;padding:0 5px}
+ .reel-names{grid-row:1;grid-column:1/-1;flex-wrap:wrap;gap:0;justify-content:center}
+ [data-move=back]{justify-self:end}
+ [data-move=next]{grid-column:3;grid-row:2;justify-self:start}
+}
+@media(max-width:610px){
+ .reel-names button{min-width:24%;min-height:40px;padding:0 3px;font-size:clamp(10px,2.9vw,13px)}
+ .reel-names button[aria-pressed=true]:after{bottom:0}
+ .reel-window .reel-title{font-size:clamp(30px,8.5vw,46px)}
+}
