@@ -72,3 +72,13 @@
  @keyframes mark-pin{from{transform:scale(2.4);opacity:.2}}
 }
 #offer-agentforce{scroll-margin-top:135px}
+.lw-stage .lw-modes{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px}
+.lw-stage .lw-modes button{min-height:44px;border-radius:8px;border:1px solid #536474;flex:1 1 auto;padding:10px 13px;background:#131c25;color:#e3edf6;cursor:pointer;font:600 14px/1.3 system-ui}
+.lw-stage .lw-modes button[aria-pressed=true]{background:var(--lab);color:#10141a;border-color:transparent}
+.lw-stage .lw-panel input[type=text]{min-width:0;width:100%;padding:12px;background:#0e161f;color:#fff;border:1px solid #72879a;border-radius:8px;font-size:16px}
+.lw-stage .lw-panel .lw-picks button{min-width:40px}
+.lw-stage .lw-panel label{display:block}
+.lw-stage .lw-view svg{overflow:hidden}
+.lw-stage [hidden]{display:none!important}
+.lw-stage .geo-lead .lab-guide{font-size:15px;line-height:1.55;color:#d9e4ed}
+@media(max-width:600px){.lw-stage .lw-modes button{font-size:13px;padding:8px 10px}.lw-stage .lw-modes{margin-bottom:16px}}

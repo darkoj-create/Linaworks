@@ -59,31 +59,8 @@
   const txt=(svg,x,y,text)=>vector(svg,'text',{x,y,fill:'#deebf6','font-size':12},text);
   const result=()=>{const r=el('output',view);r.setAttribute('aria-live','polite');return r;};
   const accent='var(--lab)';
-  function bi(){
-    title(t('Isplanirajte osam sati podrške','Plan an eight-hour shift'));
-    prompt(t('Smjena počinje s 40 otvorenih zahtjeva. Prilagodite kapacitet tima.','Start with 40 open cases. Adjust your team’s capacity.'));
-    const volume=range(t('Novi zahtjevi po satu','New cases per hour'),20,150,84,draw);
-    const agents=range(t('Članovi tima','Team members'),2,25,10,draw);
-    const mins=range(t('Minute po zahtjevu','Minutes per case'),3,20,8,draw);
-    const svg=canvas(), out=result();
-    prompt(t('Model pretpostavlja stalan priljev i rad bez pauza.','Model assumes constant demand and no breaks.'));
-    function draw(){
-      svg.replaceChildren();
-      const capacity=agents.value*60/mins.value;
-      const values=Array.from({length:9},(_,i)=>Math.max(0,40+i*volume.value-Math.floor(i*capacity)));
-      const peak=Math.max(50,...values);
-      for(let y=36;y<=156;y+=40)line(svg,'M8 '+y+'H412','#394453',1);
-      values.forEach((v,i)=>{
-        const h=v*120/peak,x=10+i*46;
-        vector(svg,'rect',{x,y:156-h,width:28,height:h,rx:4,fill:accent,opacity:.46+i*.065});
-        txt(svg,x,148-h,v);txt(svg,x,177,(8+i)+'h');
-      });
-      out.textContent=t('Otvoreno u 16 h','Open at 16:00')+' · '+values[8]+'  /  '+t('Riješeno','Resolved')+' · '+(40+8*volume.value-values[8]);
-    }
-    draw();
-  }
-  function crm(){
-    title(t('Odaberite upit korisnika','Pick a customer request'));
+  function crm(start){
+    title([t("Odgovor iz odobrenog članka","Approved knowledge"),t("Provjera narudžbe","Order lookup"),t("Sažetak za stručnjaka","Specialist handoff")][start]);
     const cases=hr?[
       ['Gdje je moj račun?','U profilu otvorite Plaćanja, zatim Računi. Odaberite mjesec i preuzmite PDF.','Baza znanja · KB-12 · Preuzimanje računa','Odgovor iz upute'],
       ['Pošiljka kasni.','Pošaljite broj narudžbe u prijavljenom korisničkom portalu kako bismo provjerili status.','Pravilo · Za provjeru treba broj narudžbe. Status još nije poznat.','Potrebna dopuna'],
@@ -122,9 +99,15 @@
       note.textContent=t('Sažetak za podršku · ','Support summary · ')+cases[selected][0]+' '+note.textContent;
       out.textContent=t('Predaja na zahtjev korisnika','Handoff requested by customer');transfer.disabled=true;
     });
-    choose(cases.map(c=>c[0]),draw);
+    
     panel.append(source,lookup,transfer);
-    prompt(t('Promijenite upit ili ovlasti i pratite odluku agenta.','Change the question or permissions to see how the agent responds.'));
+    draw(start);
+    if(start===2){
+      transfer.remove();
+      toggle(panel,t('Prikaži zapis slučaja','Show case record'),false,on=>{
+        note.textContent=on?t('Slučaj 1042 · Plaćanja · Dvostruko terećenje · Čeka provjeru stručnjaka','Case 1042 · Payments · Duplicate charge · Pending specialist review'):cases[2][2];
+      });
+    }
   }
   function moody(){
     title(t('Dodajte ocjenu gosta','Add a guest rating'));
@@ -176,50 +159,229 @@
     }
     draw();
   }
-  function field(){
-    title(t('Zabilježite objekt bez signala','Record a cave offline'));
-    prompt(t('Dodajte točku na oglednu kartu. Vratite vezu i pratite red za sinkronizaciju.','Add a point to the sample map, then restore the connection to process the queue.'));
-    const svg=canvas(),out=result(),points=[];
-    svg.classList.add('lw-map');
-    for(let i=0;i<18;i++)line(svg,'M0 '+(i*13-55)+' Q110 '+(i*9+69)+' 215 '+(i*16-55)+' T420 '+(i*9+22),'#455b54',1);
-    line(svg,'M24 155L93 101L152 131L198 61L268 110L359 43','#fac078',3).setAttribute('stroke-dasharray','6 5');
-    let online=false;
-    function draw(){
-      points.forEach(p=>{if(online)p.setAttribute('fill','#86efcc');});
-      const waiting=points.filter(p=>p.getAttribute('fill')===accent).length;
-      out.textContent=(online?t('Veza aktivna','Connected'):t('Bez mreže','Offline'))+' · '+t('Na čekanju','Queued')+' '+waiting+' · '+t('Sinkronizirano','Synced')+' '+(points.length-waiting);
-    }
-    function add(x,y){if(points.length<30){const p=dot(svg,x,y,6,accent);p.setAttribute('stroke','#fff');points.push(p);draw();}addBtn.disabled=points.length>=30;}
-    const addBtn=button(panel,t('Dodaj točku','Add point'),()=>add(28+points.length%6*68,35+Math.floor(points.length/6)*28));
-    svg.addEventListener('click',event=>{
-      const v=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
-      add(Math.max(8,Math.min(v.x,412)),Math.max(8,Math.min(v.y,176)));
-    });
-    toggle(panel,t('Mrežna veza','Network connection'),false,v=>{online=v;draw();});
-    button(panel,t('Obriši točke','Clear points'),()=>{points.splice(0).forEach(p=>p.remove());addBtn.disabled=false;draw();});
-    prompt(t('Simulacija u pregledniku. Točke se ne šalju na poslužitelj.','Browser simulation. No points are uploaded.'));
-    draw();
+  // Project local metric coordinates onto a rotating orthographic view.
+  function projection(angle,scale,tilt){
+    const c=Math.cos(angle*Math.PI/180),s=Math.sin(angle*Math.PI/180);
+    return ([x,y,z=0])=>[210+scale*(x*c-y*s),100+scale*((x*s+y*c)*tilt-z*Math.sqrt(1-tilt*tilt))];
   }
-  function club(){
-    title(t('Složite ekipu za izlet','Prepare a team trip'));
-    prompt(t('Dostupno je šest kompleta opreme. Dodajte prijave pa provjerite što nedostaje.','Six equipment kits are available. Add members and check what is missing.'));
+  function room(){
+    title(t('Oblikujte stan u 3D','Model an apartment in 3D'));
     const svg=canvas(),out=result();
-    let issued=false;
-    const count=range(t('Prijavljeni članovi','Participants'),1,10,4,draw);
-    const submit=button(panel,'',()=>{issued=!issued;draw();});
+    const width=range(t('Širina (m)','Width (m)'),5,11,8,draw);
+    const depth=range(t('Dubina (m)','Depth (m)'),4,9,6,draw);
+    const angle=range(t('Rotacija (°)','Rotation (°)'),-180,180,32,draw);
+    let wiring=false;
+    toggle(panel,t('Prikaži instalacije','Reveal utilities'),false,v=>{wiring=v;draw();});
     function draw(){
-      const n=Number(count.value);
       svg.replaceChildren();
-      for(let i=0;i<10;i++){
-        const color=i>=n?'#43505c':i>=6?'#f79470':issued?'#74e6bd':accent;
-        const x=42+i%5*83,y=i<5?28:116;
-        dot(svg,x,y,13,color);line(svg,'M'+(x-22)+' '+(y+36)+'q22 -34 44 0',color,10);
+      const w=width.value/2,d=depth.value/2;
+      const project=projection(+angle.value,Math.min(24,93/Math.hypot(w,d)),.51);
+      function face(points,fill,opacity=1){
+        vector(svg,'polygon',{points:points.map(p=>project(p).join(',')).join(' '),fill,opacity,stroke:'#dfd2b7','stroke-width':.85});
       }
-      count.disabled=issued;submit.disabled=n>6;
-      submit.textContent=issued?t('Vrati opremu','Return equipment'):t('Zaduži opremu','Check out equipment');
-      out.textContent=n>6?t('Nedostaje kompleta','Missing kits')+' · '+(n-6):issued?t('Zaduženo','Checked out')+' · '+n+' / 6':t('Preostaje slobodno','Spare kits for this trip')+' · '+(6-n);
+      const floor=[[-w,-d],[w,-d],[w,d],[-w,d]];
+      face(floor,'#7b695a');
+      face([[0,-d],[w,-d],[w,0],[0,0]],'#395363');
+      for(let y=-d+.25;y<d;y+=.35)line(svg,'M'+project([-w,y])+'L'+project([w,y]),'#ffffff30',.6);
+      const walls=floor.map((a,i)=>[a,floor[(i+1)%4]]);
+      walls.push([[0,-d],[0,d-1]],[[0,0],[w-1,0]]);
+      walls.sort(([a,b],[c,e])=>project(a)[1]+project(b)[1]-project(c)[1]-project(e)[1]);
+      for(const [a,b] of walls){
+        const front=project(a)[1]+project(b)[1]>202;
+        const h=front ? .45 : 2.5;
+        face([a,b,[...b,h],[...a,h]],a[0]===b[0]?'#8f8578':'#c6b7a3',wiring ? .36 : .9);
+        line(svg,'M'+project([...a,h])+'L'+project([...b,h]),'#f2e6cf',2);
+      }
+      if(wiring)for(const [color,path] of [['#53c5ff',[[w,d,.3],[w,-d,.3],[1,-d,.3],[1,-d,1.3]]],['#ffb554',[[-w,d,.8],[-w,-d,.8],[0,-d,.8],[0,0,.8]]]]){
+        line(svg,'M'+path.map(project).join('L'),color,3);
+        dot(svg,...project(path.at(-1)),4,color);
+      }
+      out.textContent=fmt(w*d*4)+' m² · '+angle.value+'° · '+t('visina zida 2,5 m','wall height 2.5 m');
     }
     draw();
   }
-  ({'power-bi-consulting':bi,'salesforce-consulting':crm,moody,gekko,'sov-app':field,'sov-web':club})[page.dataset.stage]();
+  function works(){
+    title(t('Pratite radove po prostoriji','Track each room'));
+    const rooms=hr?['Kuhinja','Kupaonica','Dnevni boravak']:['Kitchen','Bathroom','Living room'];
+    const phases=hr?['Priprema','Instalacije','Završni radovi']:['Preparation','Utilities','Finishes'];
+    const counts=[2,1,0], svg=canvas(),out=result();
+    let active=0;
+    const next=button(panel,'',()=>{counts[active]++;draw();});
+    const back=button(panel,t('Vrati korak','Undo step'),()=>{counts[active]--;draw();});
+    choose(rooms,i=>{active=i;draw();});panel.append(next,back);
+    function draw(){
+      svg.replaceChildren();
+      rooms.forEach((name,i)=>{
+        txt(svg,8,36+i*54,name);
+        phases.forEach((_,k)=>vector(svg,'rect',{x:135+k*92,y:16+i*54,rx:5,width:85,height:30,fill:k<counts[i]?accent:'#303c49',stroke:i===active?'#fff':'none'}));
+      });
+      const n=counts[active];
+      next.disabled=n===3;back.disabled=n===0;
+      next.textContent=n===3?t('Gotovo','Complete'):t('Završi · ','Complete · ')+phases[n];
+      out.textContent=fmt(Math.round(counts.reduce((a,b)=>a+b)*100/9))+'% · '+t('9 jednako vrednovanih faza','9 equally weighted tasks');
+    }
+  }
+  function survey(mode){
+    const plan=mode==='plan',model=mode==='model';
+    title(plan?t('Generator nacrta','Survey drawing generator'):model?t('Prostorni model jame','3D cave model'):t('Profil i dubina','Elevation profile'));
+    const svg=canvas(),out=result();
+    const length=range(t('Duljina vlaka B–C (m)','B–C shot length (m)'),4,30,17,draw);
+    const slope=range(t('Nagib B–C (°)','B–C inclination (°)'),-85,20,-38,draw);
+    const turn=(!model&&!plan)?{value:65}:range(model?t('Rotacija (°)','Rotation (°)'):t('Azimut B–C (°)','B–C azimuth (°)'),0,360,model?22:65,draw);
+    const rad=Math.PI/180;
+    prompt(t('Ogledna mjerenja A–F. Širine kanala su ilustrativne.','Sample survey A–F. Passage widths are illustrative.'));
+    function draw(){
+      svg.replaceChildren();
+      const shots=[[12,88,-12],[+length.value,model?65:+turn.value,+slope.value],[15,120,-44],[12,90,-70],[16,52,10]];
+      let x=0,y=0,z=0,h=0; const pts=[[0,0,0]];
+      for(const [l,a,b] of shots){
+        const run=l*Math.cos(rad*b);h+=run;x+=run*Math.sin(a*rad);y-=run*Math.cos(a*rad);z+=l*Math.sin(b*rad);
+        pts.push([plan||model?x:h,plan||model?y:-z,model?z:0]);
+      }
+      const raw=pts.map(projection(model?+turn.value:0,1,model ? .5 : 1));
+      const bounds=k=>[Math.min(...raw.map(p=>p[k])),Math.max(...raw.map(p=>p[k]))];
+      const [x0,x1]=bounds(0),[y0,y1]=bounds(1);
+      const scale=Math.min(355/(x1-x0),128/(y1-y0));
+      const xy=raw.map(([a,b])=>[210+(a-(x0+x1)/2)*scale,94+(b-(y0+y1)/2)*scale]);
+      if(model){
+        const floor=xy.map(([a,b],i)=>[a,Math.min(181,b+(pts[i][2]+55)*scale*.32)]);
+        line(svg,'M'+floor.join('L'),'#49606b',1);
+        floor.forEach((p,i)=>line(svg,'M'+p+'L'+xy[i],'#4b5966',1));
+      }
+      const path='M'+xy.join('L');
+      line(svg,path,'#37586a',25);line(svg,path,'#152c40',20);line(svg,path,accent,2);
+      xy.forEach(([a,b],i)=>{dot(svg,a,b,4,accent);txt(svg,a-3,b-15,'ABCDEF'[i]);});
+      const min=Math.min(0,...shots.map((_,i)=>shots.slice(0,i+1).reduce((s,[l,a,b])=>s+l*Math.sin(rad*b),0)));
+      out.textContent=t('Duljina','Length')+' '+(55+Number(length.value))+' m · '+t('najniža kota','lowest elevation')+' '+fmt(min)+' m';
+    }
+    draw();
+  }
+  function mapDemo(track){
+    title(track?t('Reprodukcija GPS traga','GPS track replay'):t('Terenska karta','Field map'));
+    const svg=canvas(),out=result();
+    const pts=[[24,150],[50,132],[80,135],[110,90],[146,82],[203,110],[255,76],[265,38],[335,59],[391,25]];
+    let layers=true;
+    const step=range(track?t('Minuta obilaska','Trip minute'):t('Objekt na karti','Map location'),track?0:1,track?9:3,track?5:1,draw);
+    toggle(panel,t('Prikaži reljef','Show contours'),true,on=>{layers=on;draw();});
+    prompt(t('Ogledne koordinate u metrima. Nije prikaz lokacije uređaja.','Example coordinates in metres. No device location is used.'));
+    function draw(){
+      svg.replaceChildren();
+      if(layers)for(let i=0;i<20;i++)line(svg,'M0 '+(i*12-55)+' Q110 '+(i*9+69)+' 215 '+(i*16-55)+' T420 '+(i*9+22),'#456661',1);
+      const n=track?+step.value:[2,5,9][step.value-1];
+      line(svg,'M'+pts.join('L'),'#8ba4ae',1).setAttribute('stroke-dasharray','4 6');
+      line(svg,'M'+pts.slice(0,n+1).join('L'),accent,3);
+      let dist=0;
+      for(let i=1;i<=n;i++)dist+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+      [2,5,9].forEach((k,i)=>{dot(svg,...pts[k],5,'#90e6da');txt(svg,pts[k][0]-10,pts[k][1]-12,'S0'+(i+1));});
+      dot(svg,...pts[n],10,'none').setAttribute('stroke','#fff');
+      out.textContent=(track?step.value+' min':'S0'+step.value)+' · '+fmt(Math.round(dist))+' m · '+t('visina','elevation')+' '+[520,527,531,545,553,562,570,582,590,603][n]+' m';
+    }
+    draw();
+  }
+  function weather(news){
+    title(news?t('Što se promijenilo u gradu?','What changed in town?'):t('Vanjski faktori i dojam gosta','External factors and guest ratings'));
+    prompt(t('Simulirani API zapisi za 12 dana. Usporedba pokazuje povezanost, ne uzrok.','Simulated API records over 12 days. Association does not establish cause.'));
+    const svg=canvas(),out=result();
+    const scores=[82,71,79,61,57,78,87,80,62,70,75,88];
+    const series=news?[[0,0,1,1,1,0,0,0,1,0,0,0],[0,1,0,1,0,1,0,1,0,1,0,1]]:[[0,1,0,1,1,0,0,0,1,0,0,0],[0,0,0,1,1,0,0,1,0,1,0,0],[0,1,1,0,1,0,0,1,1,0,1,0]];
+    const labels=news?(hr?['Prometne vijesti','Događanja']:['Traffic news','Events']):(hr?['Kiša','Jak vjetar','Gužva']:['Rain','Strong wind','Congestion']);
+    choose(labels,i=>{
+      svg.replaceChildren();
+      const flags=series[i];
+      scores.forEach((score,k)=>{
+        const x=9+k*34;
+        vector(svg,'rect',{x,y:153-score*1.35,width:23,height:score*1.35,rx:4,fill:flags[k]?accent:'#4a6070'});
+        txt(svg,x+2,144-score*1.35,score);txt(svg,x+4,174,k+1);
+      });
+      const avg=flag=>fmt(scores.filter((_,k)=>flags[k]===flag).reduce((a,b)=>a+b)/flags.filter(x=>x===flag).length);
+      out.textContent=labels[i]+' · '+t('istaknuti dani','highlighted days')+' '+avg(1)+'/100 · '+t('ostali','others')+' '+avg(0)+'/100';
+    });
+  }
+  function analytics(mode){
+    const forecast=mode===0;
+    title(forecast?t('Prognoza priljeva','Demand forecast'):mode===1?t('Pitajte izvještaj','Ask the report'):t('Otkrivanje odstupanja','Anomaly detection'));
+    const svg=canvas(),out=result();
+    const values=[71,75,77,79,80,85,87,92,139,92,96,98];
+    let detail;
+    function draw(){
+      svg.replaceChildren();
+      const high=forecast?8:+(detail?.value||20);
+      const points=values.map((v,i)=>[18+i*25,161-v*.89]);
+      const tail=values.slice(-high);
+      const n=tail.length, mean=tail.reduce((a,b)=>a+b)/n;
+      const slope=tail.reduce((s,v,i)=>s+(i-(n-1)/2)*(v-mean),0)/(n*(n*n-1)/12);
+      const future=[1,2,3,4].map(i=>Math.round(mean+slope*((n-1)/2+i)));
+      const anomalies=values.map((v,i)=>i<3?false:v>values.slice(i-3,i).reduce((a,b)=>a+b)/3*(1+high/100));
+      for(let y=30;y<=160;y+=40)line(svg,'M12 '+y+'H409','#344150',1);
+      line(svg,'M'+points.join('L'),accent,2);
+      points.forEach(([x,y],i)=>{
+        dot(svg,x,y,mode===2&&anomalies[i]?7:3,mode===2&&anomalies[i]?'#ff785f':accent);
+        txt(svg,x-6,y-11,values[i]);if(i%2===0)txt(svg,x-3,177,i+1);
+      });
+      if(forecast){
+        const predicted=future.map((v,i)=>[318+i*25,161-v*.89]);
+        line(svg,'M'+points.at(-1)+'L'+predicted.join('L'),'#7ed9f4',3).setAttribute('stroke-dasharray','4 5');
+        predicted.forEach(([x,y],i)=>{txt(svg,x-8,y-10,future[i]);txt(svg,x-6,177,i+13);});
+        out.textContent=t('Prognoza za dane 13–16','Days 13–16 forecast')+' · '+future.join(' / ');
+      }else if(mode===2){
+        out.textContent=t('Dani iznad praga','Days above threshold')+' · '+(anomalies.flatMap((f,i)=>f?[i+1]:[]).join(', ')||'—');
+      }
+    }
+    if(forecast){
+      prompt(t('Linearna regresija na posljednjih osam dana. Uključite ili uklonite skok devetog dana.','Linear fit over the last eight days. Include or remove the spike on day nine.'));
+      toggle(panel,t('Uključi skok','Include spike'),true,on=>{values[8]=on?139:90;draw();});
+    }else if(mode===2){
+      detail=range(t('Prag iznad prethodna 3 dana (%)','Above prior 3-day mean (%)'),5,80,25,draw);
+      prompt(t('Crveno označava priljev iznad pomičnog prosjeka uvećanog za odabrani prag.','Red highlights arrivals above the moving average plus your threshold.'));
+    }else{
+      prompt(t('Lokalni primjer prepoznaje upite o prosjeku, vrhuncu i ukupnom priljevu.','This local example recognises questions about average, peak or total demand.'));
+      const input=el('input',panel);input.type='text';input.maxLength=110;
+      input.value=t('Koji je dan imao najviše upita?','Which day had the most cases?');
+      input.setAttribute('aria-label',t('Pitanje o podacima','Data question'));
+      function ask(){
+        const q=input.value.toLowerCase(),max=Math.max(...values),sum=values.reduce((a,b)=>a+b);
+        out.textContent=/prosje|pros[e]k|average|mean/.test(q)?t('Prosjek po danu','Daily average')+' · '+fmt(sum/values.length):/vrh|najvi|najvec|najveć|max|peak|most|highest/.test(q)?t('Najveći priljev','Peak')+' · '+max+t(' upita na dan ',' cases on day ')+(values.indexOf(max)+1):/ukup|total|sum|zbroj/.test(q)?t('Ukupno upita','Total cases')+' · '+sum:t('Pokušajte s pitanjem o prosjeku.','Try asking about the average.');
+      }
+      button(panel,t('Pitaj','Ask'),ask);
+      input.addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+      ask();
+    }
+    draw();
+  }
+  const modules={
+    'power-bi-consulting':[
+      [t('Prognoza','Forecast'),()=>analytics(0)],
+      [t('Pitanja o podacima','Ask the report'),()=>analytics(1)],
+      [t('Odstupanja','Anomalies'),()=>analytics(2)]],
+    'salesforce-consulting':[
+      [t('Baza znanja','Knowledge'),()=>crm(0)],
+      [t('AI agent i podaci','AI agent actions'),()=>crm(1)],
+      [t('Predaja čovjeku','Handoff'),()=>crm(2)]],
+    moody:[
+      [t('Vanjski API faktori','External API context'),()=>weather(false)],
+      [t('Vijesti i događaji','News and events'),()=>weather(true)],
+      [t('Ocjene po temi','Topic ratings'),moody]],
+    gekko:[
+      [t('3D model stana','3D apartment'),room],
+      [t('Instalacije','Utilities'),gekko],
+      [t('Praćenje radova','Work progress'),works]],
+    'sov-app':[
+      [t('Karte','Maps'),()=>mapDemo(false)],
+      [t('Nacrti','Cave plans'),()=>survey('plan')],
+      [t('GPS trag','GPS track'),()=>mapDemo(true)]],
+    'sov-web':[
+      [t('Izrada nacrta','Generate plan'),()=>survey('plan')],
+      [t('3D model jame','3D cave'),()=>survey('model')],
+      [t('Visinski profil','Elevation profile'),()=>survey('profile')]]
+  };
+  const nav=document.createElement('div');nav.className='lw-modes';
+  root.before(nav);
+  const items=modules[page.dataset.stage];
+  function activate(i){
+    panel.replaceChildren();view.replaceChildren();
+    [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    items[i][1]();
+  }
+  items.forEach(([label],i)=>button(nav,label,()=>activate(i)));
+  activate(0);
 })();

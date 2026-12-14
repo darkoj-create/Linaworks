@@ -103,4 +103,52 @@
   }
   fields.forEach(input=>input.addEventListener('input',calculate));
   calculate();
+  const nav=byId('geo-tabs');
+  const lead=document.querySelector('.geo-lead');
+  const original=[...lead.children];
+  const guide=document.createElement('div');
+  guide.className='lab-guide';
+  lead.append(guide);
+  const names=hr?['Litologija','Izdvajanje intervala','Očitanja i CSV']:['Lithology','Interval detection','Readings and CSV'];
+  const copy=byId('csv').cloneNode(true);copy.removeAttribute('id');
+  copy.addEventListener('click',()=>byId('csv').click());
+  const threshold=document.createElement('input');
+  Object.assign(threshold,{type:'range',min:30,max:90,value:52});
+  threshold.setAttribute('aria-label',hr?'Prag GR':'GR threshold');
+  const status=document.createElement('output');
+  const spans=draw('g',{});
+  function detect(){
+    spans.replaceChildren();
+    const regions=[];
+    let from=null;
+    data.forEach(([depth,gr],i)=>{
+      if(gr<=threshold.value && from===null)from=depth;
+      if(from!==null&&(gr>threshold.value||i===data.length-1)){
+        if(depth-from>=1){
+          regions.push(fmt(from)+'–'+fmt(depth)+' m');
+          const rect=draw('rect',{x:54,y:44+(from-400)*7,width:356,height:(depth-from)*7,fill:gold,opacity:.22});
+          spans.append(rect);
+        }
+        from=null;
+      }
+    });
+    status.textContent='GR ≤ '+threshold.value+' API · '+(regions.join(' / ')||'—');
+  }
+  threshold.addEventListener('input',detect);
+  function openMode(i){
+    [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    original.forEach(c=>c.hidden=i!==0);guide.replaceChildren();
+    spans.replaceChildren();band.setAttribute('opacity',i===0?1:0);
+    document.querySelectorAll('.geo-read,.geo-read + small').forEach(n=>n.hidden=i!==0);
+    if(i===1){
+      guide.append(hr?'Pomaknite prag GR za prikaz kontinuiranih intervala od najmanje jednog metra. Niska radioaktivnost sama ne potvrđuje propusnost.':'Move the GR threshold to find continuous runs of at least one metre. Low radioactivity alone does not establish permeability.',threshold,status);
+      detect();
+    }
+    if(i===2)guide.append(hr?'Odaberite dubinu na grafu ili klizaču. Izvezite svih 161 očitanja za vlastitu analizu.':'Click the graph or use the slider. Export all 161 readings for independent analysis.',document.createElement('br'),copy);
+  }
+  names.forEach((name,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=name;
+    b.addEventListener('click',()=>openMode(i));nav.append(b);
+  });
+  openMode(0);
 })();
