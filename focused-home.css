@@ -11,3 +11,41 @@
 .lw-demo-page .lw-demo-intro{padding-block:clamp(26px,5vw,58px)}.lw-demo-intro h1{font-size:clamp(36px,5vw,66px);line-height:1.05;letter-spacing:-.05em;max-width:18ch;margin:12px 0}.lw-demo-intro>p:not(.eyebrow){color:#c3ccd4;max-width:58ch;line-height:1.5}.lw-demo-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lw-demo-page .lab{padding-block:18px 30px}.lw-demo-page .secondary-demo{max-width:1120px;margin:12px auto;padding:0 4%}.lw-demo-page .secondary-demo>summary{border:1px solid #56616c;border-radius:9px;background:#202630}.lw-demo-page .lw-demo-end{padding-block:26px 40px}.lw-demo-end h2{font-size:clamp(23px,3vw,32px);margin:0 0 12px}
 @media(max-width:640px){.lw-demo-preview-card{grid-template-columns:1fr;gap:12px;padding:16px}.lw-demo-preview-visual{transform:none;max-width:360px}.lw-demo-preview-visual img{aspect-ratio:16/9;object-fit:cover;object-position:top}.lw-demo-preview-copy p{font-size:13px;margin-bottom:8px}.lw-demo-page .secondary-demo{margin-inline:4%;padding:0}.lw-demo-page .lw-demo-intro{padding-block:24px}}
 .lw-inline-action img[src="/assets/geolog-mark.svg"]{width:23px;height:23px;flex:none;vertical-align:middle}
+
+/* GeoLog product feature */
+header nav a.geo-entry{color:#efbd71!important;font-weight:650}
+.intro .geo-feature{padding-block:12px 24px}
+.intro .geo-showcase{
+ display:flex;align-items:center;isolation:isolate;position:relative;
+ overflow:hidden;border-radius:16px;border:1px solid #66533d;
+ background:linear-gradient(112deg,#181b20,#090a0b 55%);
+ color:#f8f6f0;text-decoration:none;text-align:left;
+}
+.geo-showcase .geo-earth{
+ position:absolute;z-index:-1;right:-2%;top:0;width:67%;height:100%;
+ object-fit:cover;object-position:49% 55%;
+ mask-image:linear-gradient(90deg,transparent,#000 29%);
+}
+.geo-showcase .geo-offer{padding:clamp(22px,2.4vw,36px) 0 clamp(22px,2.4vw,36px) 3.6%;width:45%}
+.geo-offer .geo-lockup{display:block;width:min(78%,300px);height:auto}
+.intro .geo-offer h2{
+ font:inherit;font-weight:530;font-size:clamp(20px,1.8vw,28px);
+ line-height:1.16;letter-spacing:-.03em;color:#f6f3ed;
+ margin:18px 0 20px;max-width:26ch;text-wrap:balance;
+}
+.geo-offer span{display:inline-flex;align-items:center;gap:14px;min-height:44px;background:#edb759;color:#181411;padding:11px 18px;font-size:15px;line-height:1.25;font-weight:700;border-radius:8px}
+.geo-showcase:hover span{background:#ffcf80}
+.geo-showcase:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .geo-earth,.geo-offer svg{transition:transform .65s ease}
+ .geo-showcase:hover .geo-earth{transform:scale(1.035)}
+ .geo-showcase:hover svg{transform:translateX(4px)}
+}
+@media(max-width:720px){
+ .intro .geo-showcase{flex-direction:column-reverse;background:#0d0f12}
+ .geo-showcase .geo-earth{position:static;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 22%);margin-top:-10px}
+ .geo-showcase .geo-offer{width:100%;padding:20px 20px 10px}
+ .geo-offer .geo-lockup{width:min(77%,240px)}
+ .intro .geo-offer h2{margin:12px 0 16px}
+}
+header .links a.contact-link{color:#15191e!important}
