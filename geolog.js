@@ -1,0 +1,84 @@
+(() => {
+  'use strict';
+  const hr = document.documentElement.lang === 'hr';
+  const byId = id => document.getElementById(id);
+  const number = new Intl.NumberFormat(hr ? 'hr-HR' : 'en-GB', {maximumFractionDigits: 1});
+  const fmt = value => number.format(value);
+  const notes = hr ? [
+    ['Mogući pješčenjak', 'Niži GR i viši otpor nego u okolnim slojevima upućuju na manji udio gline. Slabije mineralizirana voda također može povisiti otpor.'],
+    ['Vjerojatno glinovit sloj', 'Visok GR prati nizak otpor. U ovom profilu to upućuje na više gline i slabiju propusnost. Za potvrdu treba ispitati sloj.'],
+    ['Moguća izmjena pijeska i gline', 'Obje krivulje brzo se mijenjaju. Prosjek skriva tanke proslojke pa prije odabira intervala treba provjeriti razlučivost mjerenja.']
+  ] : [
+    ['Possible sandstone', 'Lower GR and higher resistivity than adjacent beds suggest less clay. Less saline water can also raise resistivity.'],
+    ['Likely clay-rich bed', 'High GR coincides with low resistivity. In this profile that suggests more clay and lower permeability. A formation test would help confirm this.'],
+    ['Possible interbedded sand and clay', 'Both curves change rapidly. Averages mask thin beds. Check tool resolution before selecting an interval.']
+  ];
+  const plot = byId('plot');
+  function draw(tag, attrs, label) {
+    const node = document.createElementNS(plot.namespaceURI, tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    if (label) node.textContent = label;
+    plot.append(node);
+    return node;
+  }
+  const gold = '#eac18a', blue = '#82cee3';
+  const band = draw('rect',{x:54,width:356,height:56,fill:'#e8be80','fill-opacity':.11,stroke:gold});
+  for (let i=0;i<=40;i++) {
+    const y=44+i*7;
+    draw('path',{d:'M54 '+y+'h356',stroke:i%4?'#28333d':'#45535e'});
+    if (!(i%4)) draw('text',{x:42,y:y+4,'text-anchor':'end'},400+i);
+  }
+  for(const x of [54,238]) for(let i=0;i<=5;i++)
+    draw('path',{d:'M'+(x+i*34.4)+' 44v280',stroke:'#38434d'});
+  for(const [x,label,color] of [[22,'m'],[140,'GR · API',gold],[324,'Rt · Ωm',blue],[61,'0'],[211,'150'],[245,'0'],[399,'30']])
+    draw('text',{x,y:color?15:35,fill:color||'#b7c3ce','text-anchor':'middle'},label);
+  const data = Array.from({length:161},(_,i)=>{
+    const d=400+i/4;
+    const sand=d>=404&&d<412, clay=d>=416&&d<424, mixed=d>=428&&d<436;
+    const f=sand ? 0.92 : clay ? 0.06 : mixed ? 0.48 + 0.33*Math.sin(i*0.72) : 0.31;
+    const gr=112-80*f+6*Math.sin(i*1.7)+5*Math.cos(i*3.4);
+    const rt=3+18*f+1.1*Math.cos(i*2.7)+.9*Math.sin(i*.9);
+    return [d,+gr.toFixed(2),+rt.toFixed(2)];
+  });
+  for (const [k,x,max,stroke] of [[1,54,150,gold],[2,238,30,blue]]) {
+    const d=data.map((row,i)=>(i?'L':'M')+(x+172*row[k]/max).toFixed(2)+' '+(44+i*1.75)).join('');
+    draw('path',{d,fill:'none',stroke,'stroke-width':1.9,'stroke-linejoin':'round'});
+  }
+  const buttons = [...document.querySelectorAll('.geo-options button')];
+  function select(index) {
+    const start=404+index*12;
+    const rows=data.filter(([d])=>d>=start&&d<start+8);
+    const mean=k=>fmt(rows.reduce((sum,row)=>sum+row[k],0)/rows.length);
+    band.setAttribute('y',44+(start-400)*7);
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+    byId('depth').textContent=buttons[index].textContent;
+    byId('gamma').textContent=mean(1)+' API';
+    byId('res').textContent=mean(2)+' Ωm';
+    byId('rock').textContent=notes[index][0];
+    byId('reason').textContent=notes[index][1];
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+  select(0);
+  byId('csv').addEventListener('click',()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['depth_m,GR_API,Rt_ohm_m\n'+data.map(row=>row.join(',')).join('\n')],{type:'text/csv'}));
+    a.download='GL-01-synthetic.csv';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  const fields=['n','rate','before','after','fee'].map(byId);
+  function calculate(){
+    const out=byId('total');
+    if(fields.some(input=>!input.validity.valid)){
+      out.textContent=hr?'Provjerite unesene vrijednosti.':'Check your inputs.';
+      return;
+    }
+    const [n,rate,before,after,fee]=fields.map(input=>input.valueAsNumber);
+    const hours=n*(before-after)/60;
+    const delta=hours*rate-fee;
+    const result=delta<0?(hr?'Dodatni trošak':'Extra cost'):(hr?'Ušteda':'Savings');
+    out.textContent=result+' · '+fmt(Math.abs(delta))+' € '+(hr?'godišnje':'per year')+' / '+fmt(Math.abs(hours))+' h '+(hours<0?(hr?'više':'more'):(hr?'manje':'less'));
+  }
+  fields.forEach(input=>input.addEventListener('input',calculate));
+  calculate();
+})();
