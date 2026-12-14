@@ -21,7 +21,7 @@
     plot.append(node);
     return node;
   }
-  const gold = '#eac18a', blue = '#82cee3';
+  const gold = '#edb759', blue = '#94c5da';
   const band = draw('rect',{x:54,width:356,height:56,fill:'#e8be80','fill-opacity':.11,stroke:gold});
   for (let i=0;i<=40;i++) {
     const y=44+i*7;
