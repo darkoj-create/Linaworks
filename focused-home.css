@@ -107,3 +107,21 @@ header .links a.contact-link{color:#15191e!important}
  body:has(.reel-controls.near-chat) #lina-chat-launcher:not([aria-expanded=true]){max-width:49px;overflow:hidden;padding:5px}
  body:has(.reel-controls.near-chat) #lina-chat-launcher:not([aria-expanded=true])>span:nth-child(2){display:none}
 }
+[data-product=sov-app]{--slide-color:#ffaf63;--tone:#68482a}
+[data-product=sov-web]{--slide-color:#7fe3ff;--tone:#225565}
+.reel-window [data-product^=sov] .geo-earth{object-fit:cover}
+.reel-names{gap:clamp(0px,1vw,12px)}
+.reel-controls [data-choice="5"][aria-pressed=true]::after{background:#ffaf63}
+.reel-controls [data-choice="6"][aria-pressed=true]::after{background:#7fe3ff}
+@media(max-width:1100px){.reel-names button{font-size:12px;padding:0 6px}}
+@media(max-width:890px){
+ .reel-controls:not([hidden]){display:grid;grid-template-columns:1fr 52px 1fr;padding:0 5px}
+ .reel-names{grid-row:1;grid-column:1/-1;flex-wrap:wrap;gap:0;justify-content:center}
+ [data-move=back]{justify-self:end}
+ [data-move=next]{grid-column:3;grid-row:2;justify-self:start}
+}
+@media(max-width:610px){
+ .reel-names button{min-width:24%;min-height:40px;padding:0 3px;font-size:clamp(10px,2.9vw,13px)}
+ .reel-names button[aria-pressed=true]:after{bottom:0}
+ .reel-window .reel-title{font-size:clamp(30px,8.5vw,46px)}
+}

@@ -59,6 +59,28 @@
   }
   buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
   select(0);
+  const cursor = draw('path',{d:'M54 0H410',stroke:'#fafafa','stroke-dasharray':'5 3'});
+  const label=document.createElement('label');
+  label.className='lw-depth';
+  label.textContent=hr?'Dubina očitanja':'Reading depth';
+  const slider=document.createElement('input');
+  Object.assign(slider,{type:'range',min:400,max:440,step:.25,value:408});
+  const readout=document.createElement('output');
+  label.append(slider);
+  plot.parentNode.append(label,readout);
+  function inspect(){
+    const [d,gr,rt]=data[Math.round((slider.value-400)*4)];
+    cursor.setAttribute('transform','translate(0 '+(44+(d-400)*7)+')');
+    readout.textContent=[d,gr,rt].map((v,i)=>v.toLocaleString(hr?'hr-HR':'en-GB')+[' m',' API',' Ωm'][i]).join(' · ');
+  }
+  slider.addEventListener('input',inspect);
+  plot.addEventListener('click',e=>{
+    const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    slider.value=400+(point.y-44)/7;
+    inspect();
+  });
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{slider.value=408+i*12;inspect();}));
+  inspect();
   byId('csv').addEventListener('click',()=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob(['depth_m,GR_API,Rt_ohm_m\n'+data.map(row=>row.join(',')).join('\n')],{type:'text/csv'}));
