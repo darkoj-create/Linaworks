@@ -2,7 +2,7 @@
   'use strict';
   if (document.getElementById('lina-chat-launcher')) return;
   const ask=document.documentElement.lang === 'hr' ? 'Pitaj Linu' : 'Ask Lina';
-  const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/lina-sunset-brand.jpg" alt="" decoding="async" fetchpriority="low" width="1536" height="864"></span>';
+  const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/quality/lina-sunset-brand-320.webp" alt="" decoding="async" fetchpriority="low" width="320" height="180"></span>';
   const host=document.createElement('div');
   host.className='lina-chat';
   host.innerHTML=`<button type="button" id="lina-chat-launcher" aria-label="${ask}" aria-haspopup="dialog" aria-expanded="false">${avatar}<span>${ask}<small>LinaWorks</small></span><span class="lina-launch-spark" aria-hidden="true">✦</span></button>`;
