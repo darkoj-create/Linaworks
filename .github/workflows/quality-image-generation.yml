@@ -1,0 +1,53 @@
+name: Generate responsive web images
+on:
+  push:
+    branches: [quality-responsive-images-20261215]
+    paths: ['.github/workflows/quality-image-generation.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/quality-responsive-images-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: quality-responsive-images-20261215
+      - name: Generate resized derivatives from original images
+        run: |
+          python3 -m pip install --disable-pip-version-check --quiet Pillow==12.1.1
+          python3 <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          sources={
+              'lina-sunset-brand.jpg': [320],
+              'sov-app-map.webp': [120,240,480],
+              'sov-app-layers.webp': [120,240,480],
+              'sov-web.jpg': [320,640,960],
+              'moody-check-in.png': [160,320,640],
+              'geolog-earth.webp': [640,960],
+              'lina-hero-scene.webp': [768,1024],
+          }
+          output=Path('assets/quality')
+          output.mkdir(exist_ok=True)
+          for name,widths in sources.items():
+              original=Path('assets')/name
+              with Image.open(original) as im:
+                  im=ImageOps.exif_transpose(im)
+                  if im.mode not in ('RGB','RGBA'): im=im.convert('RGBA' if 'transparency' in im.info else 'RGB')
+                  for width in widths:
+                      if im.width<width: continue
+                      size=(width,round(im.height*width/im.width))
+                      dest=output/f'{original.stem}-{width}.webp'
+                      im.resize(size,Image.Resampling.LANCZOS).save(dest,'WEBP',quality=84 if 'lina-hero' in name else 80,method=6)
+                      print(f'{name}: {dest.name} {size} {dest.stat().st_size} bytes')
+          PY
+      - name: Commit only derived assets to temporary branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/quality
+          git diff --cached --quiet && exit 0
+          git commit -m 'Generate responsive WebP derivatives'
+          git push origin HEAD:refs/heads/quality-responsive-images-20261215
