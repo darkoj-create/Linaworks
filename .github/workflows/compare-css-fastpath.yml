@@ -1,0 +1,133 @@
+name: Validate bundled homepage CSS
+on:
+  push:
+    branches: [gtmetrix-css-fastpath]
+    paths: ['.github/workflows/compare-css-fastpath.yml', 'scripts/bundle-home-css.py']
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --prefix /tmp/lw-tools @lhci/cli@0.16.0 playwright@1.51.1
+      - name: Generate homepage CSS bundles
+        run: |
+          python3 scripts/bundle-home-css.py
+          python3 scripts/bundle-home-css.py --check
+      - name: Start baseline and candidate on identical local servers
+        run: |
+          git worktree add --detach /tmp/lw-base b3058bff16bc7f18e0b82339c3963a2067405076
+          cat >/tmp/lw-server.py <<'PY'
+          import http.server, json, os, sys
+          from urllib.parse import urlsplit
+          class Handler(http.server.SimpleHTTPRequestHandler):
+              def do_GET(self):
+                  p=urlsplit(self.path).path
+                  if p=='/api/lina-shield':
+                      data=b'{"state":"unknown"}'
+                      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(data);return
+                  if os.path.isdir(self.translate_path(p)) and os.path.isfile(os.path.join(self.translate_path(p),'index.html')):
+                      self.path=p.rstrip('/')+'/index.html'
+                  elif not os.path.exists(self.translate_path(p)) and os.path.isfile(self.translate_path(p)+'.html'):
+                      self.path=p+'.html'
+                  super().do_GET()
+          os.chdir(sys.argv[1])
+          http.server.ThreadingHTTPServer(('127.0.0.1',int(sys.argv[2])),Handler).serve_forever()
+          PY
+          python3 /tmp/lw-server.py /tmp/lw-base 8090 >/tmp/base.log 2>&1 &
+          python3 /tmp/lw-server.py "$GITHUB_WORKSPACE" 8091 >/tmp/candidate.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8091/hr >/dev/null
+      - name: Verify equivalent styles and layout
+        run: |
+          cat >/tmp/lw-tools/styles.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
+            for(const route of ['/hr','/'])for(const width of [390,1280]){
+              const results=[];
+              for(const port of [8090,8091]){
+                const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                await p.goto('http://127.0.0.1:'+port+route);
+                await p.evaluate(()=>document.fonts.ready);
+                results.push(await p.evaluate(()=>{
+                  const selectors=['header','.intro-copy h1','.lina-landscape','[data-reel]','.reel-controls','#services','#work','#business-tools','.lw-lh-badge','#lina-chat-launcher'];
+                  return selectors.map(s=>{const e=document.querySelector(s);if(!e)return null;const c=getComputedStyle(e),r=e.getBoundingClientRect();return [s,c.display,c.color,c.backgroundColor,c.fontFamily,c.fontSize,c.lineHeight,c.padding,c.margin,Math.round(r.width),Math.round(r.height)]});
+                }));
+                await p.close();
+              }
+              assert.deepEqual(results[1],results[0],route+' '+width);
+              console.log('PASS: identical key styles and dimensions '+route+' '+width);
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/lw-tools/styles.cjs
+      - name: Verify carousel auto-rotation and chat
+        run: |
+          cat >/tmp/lw-tools/smoke.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
+            const page=await browser.newPage({viewport:{width:1280,height:1000},reducedMotion:'no-preference'});
+            await page.goto('http://127.0.0.1:8091/hr');
+            await page.locator('[data-reel]').scrollIntoViewIfNeeded();
+            await page.mouse.move(0,0);
+            await page.waitForFunction(()=>!document.querySelector('[data-product="bi"]').hidden,{},{timeout:20000});
+            await page.waitForFunction(()=>document.querySelector('[data-product="bi"] img').naturalWidth>0);
+            await page.locator('[data-move="pause"]').click();
+            const before=await page.locator('[data-product]:not([hidden])').getAttribute('data-product');
+            await page.waitForTimeout(7000);
+            const after=await page.locator('[data-product]:not([hidden])').getAttribute('data-product');
+            if(before!==after)throw Error('Pause failed');
+            await page.locator('#lina-chat-launcher').click();
+            await page.locator('#lina-chat-panel').waitFor({state:'visible'});
+            console.log('PASS: automatic carousel, lazy image, pause, chatbot');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/lw-tools/smoke.cjs
+      - name: Compare three mobile and desktop runs per variant
+        run: |
+          for device in mobile desktop; do
+            for variant in base candidate; do
+              port=8090; [ "$variant" = candidate ] && port=8091
+              mkdir -p "/tmp/lw-results/$device-$variant"
+              cd "/tmp/lw-results/$device-$variant"
+              if [ "$device" = desktop ]; then preset='--settings.preset=desktop'; else preset=''; fi
+              /tmp/lw-tools/node_modules/.bin/lhci collect --url="http://127.0.0.1:$port/hr" --numberOfRuns=3 $preset
+            done
+          done
+      - name: Report comparative medians
+        run: |
+          python3 <<'PY'
+          import glob,json,statistics,os
+          lines=['| Device | Version | Performance | TBT ms | LCP ms | FCP ms | SI ms | CLS |','|---|---|---:|---:|---:|---:|---:|---:|']
+          for device in ['mobile','desktop']:
+              for version in ['base','candidate']:
+                  files=glob.glob(f'/tmp/lw-results/{device}-{version}/.lighthouseci/lhr-*.json')
+                  assert len(files)==3,files
+                  reports=[json.load(open(f)) for f in files]
+                  assert all(not r.get('runtimeError') for r in reports)
+                  vals=[round(statistics.median([r['categories']['performance']['score']*100 for r in reports])),round(statistics.median([r['audits']['total-blocking-time']['numericValue'] for r in reports])),round(statistics.median([r['audits']['largest-contentful-paint']['numericValue'] for r in reports]))]
+                  vals.extend(round(statistics.median([r['audits'][key]['numericValue'] for r in reports]),3) for key in ['first-contentful-paint','speed-index','cumulative-layout-shift'])
+                  lines.append('| '+device+' | '+version+' | '+' | '.join(map(str,vals))+' |')
+          print('\n'.join(lines))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('\n'.join(lines)+'\n')
+          PY
+      - name: Commit generated bundles to test branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- home-bundle-en.css home-bundle-hr.css index.html hr/index.html
+          git commit -m 'Generate tested single-file homepage CSS bundles'
+          git push origin HEAD:refs/heads/gtmetrix-css-fastpath
