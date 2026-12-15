@@ -1,0 +1,81 @@
+name: Web Quality Evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/web-quality.yml'
+  schedule:
+    - cron: '15 6 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: web-quality-production
+  cancel-in-progress: false
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Lighthouse CI
+        run: npm install --global @lhci/cli@0.16.0
+      - name: Measure live production (three runs per URL)
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          node -e 'const fs=require("fs"); const settings=process.env.DEVICE==="desktop"?{preset:"desktop"}:{}; fs.writeFileSync("lighthouserc.json",JSON.stringify({ci:{collect:{url:["https://lina-works.eu/hr","https://lina-works.eu/","https://lina-works.eu/hr/trust"],numberOfRuns:3,settings},upload:{target:"filesystem",outputDir:"quality-reports"}}}));'
+          lhci collect --config=./lighthouserc.json
+          lhci upload --config=./lighthouserc.json
+      - name: Summarize measured scores and targets
+        if: always()
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const dir = '.lighthouseci';
+          const rows = new Map();
+          for (const file of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+            if (!/^lhr-.*\.json$/.test(file)) continue;
+            const r=JSON.parse(fs.readFileSync(dir+'/'+file,'utf8'));
+            if (r.runtimeError || !r.categories || !r.requestedUrl || r.audits?.['http-status-code']?.score !== 1) continue;
+            const values=['performance','accessibility','best-practices','seo'].map(k=>r.categories[k]?.score);
+            if(values.some(v=>typeof v!=='number')) continue;
+            const runs=rows.get(r.requestedUrl)||[];
+            runs.push(values.map(v=>Math.round(v*100)));
+            rows.set(r.requestedUrl,runs);
+          }
+          const targets=[95,100,100,100];
+          let out='## Production Lighthouse — '+process.env.DEVICE+'\n\n';
+          out+='Measured at '+new Date().toISOString()+'. Median scores from three valid runs; targets are not certifications.\n\n';
+          out+='| URL | Performance | Accessibility | Best practices | SEO | Runs |\n|---|---:|---:|---:|---:|---:|\n';
+          let incomplete=false;
+          for(const url of ['https://lina-works.eu/hr','https://lina-works.eu/','https://lina-works.eu/hr/trust']){
+            const runs=rows.get(url)||[];
+            if(runs.length<3){out+='| '+url+' | — | — | — | — | '+runs.length+'/3 |\n';incomplete=true;continue;}
+            const scores=targets.map((_,i)=>runs.map(r=>r[i]).sort((a,b)=>a-b)[Math.floor(runs.length/2)]);
+            out+='| '+url+' | '+scores.join(' | ')+' | '+runs.length+' |\n';
+            if(scores.some((v,i)=>v<targets[i])) console.log('::warning::Quality target missed: '+url+' '+scores.join('/'));
+          }
+          out+='\nTargets: performance ≥95; accessibility, best practices, SEO =100. Lab results are not field Core Web Vitals.\n';
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,out);
+          if(incomplete) process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.device }}
+          path: |
+            quality-reports/
+            .lighthouseci/lhr-*.json
+            .lighthouseci/lhr-*.html
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn
