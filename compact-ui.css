@@ -47,3 +47,6 @@ main .launch-faq>details{border:1px solid #505b65;border-radius:12px;padding:0 1
 
 /* Accessible language controls: WCAG 2.5.8 minimum target area. */
 header .lang-switch>a,header.lw-global-header .lw-lang>a{display:inline-flex;align-items:center;justify-content:center;min-inline-size:24px;min-block-size:24px;flex-shrink:0;box-sizing:border-box}
+
+/* Dated Lighthouse lab evidence; no scripts, animation or external requests. */
+.lw-lh-badge{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:12px 0;padding:10px 14px;border:1px solid #49545a;border-radius:12px;background:#121b20;color:#f5f8fa!important;text-decoration:none!important;text-align:left;line-height:1.35}.lw-lh-badge:hover{border-color:#9bb8a7}.lw-lh-badge:focus-visible{outline:2px solid #b8e4ca;outline-offset:3px}.lw-lh-score{display:grid;place-items:center;flex:none;width:44px;height:44px;border:2px solid #a5e3c6;border-radius:50%;font:700 17px/1 system-ui,sans-serif;color:#bce8d3}.lw-lh-copy{display:grid;gap:3px;min-width:0}.lw-lh-copy strong{font-size:13px;color:#fff}.lw-lh-copy small{font-size:11px;color:#bdcbd0}.lw-lh-arrow{color:#bdcbd0;margin-left:4px;flex:none}.lw-lh-full{padding:16px;max-width:100%}.lw-lh-full .lw-lh-score{width:54px;height:54px;font-size:20px}.lw-lh-full .lw-lh-copy strong{font-size:15px}
