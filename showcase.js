@@ -22,6 +22,7 @@
     }
   }
   function select(index, manual = true) {
+    screen.classList.add('reel-interacted');
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.hidden = i !== current;

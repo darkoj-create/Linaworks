@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/web-quality.yml'
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'assets/**'
   schedule:
     - cron: '15 6 * * 1'
 permissions:
@@ -46,6 +50,7 @@ jobs:
             if (!/^lhr-.*\.json$/.test(file)) continue;
             const r=JSON.parse(fs.readFileSync(dir+'/'+file,'utf8'));
             if (r.runtimeError || !r.categories || !r.requestedUrl || r.audits?.['http-status-code']?.score !== 1) continue;
+            console.log('Measured '+r.requestedUrl+' TBT='+r.audits['total-blocking-time']?.numericValue+'ms LCP='+r.audits['largest-contentful-paint']?.numericValue+'ms');
             const values=['performance','accessibility','best-practices','seo'].map(k=>r.categories[k]?.score);
             if(values.some(v=>typeof v!=='number')) continue;
             const runs=rows.get(r.requestedUrl)||[];
@@ -62,6 +67,7 @@ jobs:
             if(runs.length<3){out+='| '+url+' | — | — | — | — | '+runs.length+'/3 |\n';incomplete=true;continue;}
             const scores=targets.map((_,i)=>runs.map(r=>r[i]).sort((a,b)=>a-b)[Math.floor(runs.length/2)]);
             out+='| '+url+' | '+scores.join(' | ')+' | '+runs.length+' |\n';
+            console.log('Median '+url+' '+scores.join('/'));
             if(scores.some((v,i)=>v<targets[i])) console.log('::warning::Quality target missed: '+url+' '+scores.join('/'));
           }
           out+='\nTargets: performance ≥95; accessibility, best practices, SEO =100. Lab results are not field Core Web Vitals.\n';

@@ -1,6 +1,15 @@
 (() => {
   'use strict';
   if (document.getElementById('lina-chat-launcher')) return;
+  const ask=document.documentElement.lang === 'hr' ? 'Pitaj Linu' : 'Ask Lina';
+  const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/lina-sunset-brand.jpg" alt="" decoding="async" fetchpriority="low" width="1536" height="864"></span>';
+  const host=document.createElement('div');
+  host.className='lina-chat';
+  host.innerHTML=`<button type="button" id="lina-chat-launcher" aria-label="${ask}" aria-haspopup="dialog" aria-expanded="false">${avatar}<span>${ask}<small>LinaWorks</small></span><span class="lina-launch-spark" aria-hidden="true">✦</span></button>`;
+  document.body.append(host);
+  const launcher=host.querySelector('#lina-chat-launcher');
+  let chat;
+  function initialize(){
   const hr = document.documentElement.lang === 'hr';
   const prefix = hr ? '/hr' : '';
   const t = hr ? {
@@ -47,7 +56,7 @@
   });
   const retrieve = function retrieve(query,records,lastId=""){
  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đ]/g,"d").trim();
- const q=norm(query);const scores=records.map(r=>({r,score:r.terms.reduce((s,raw)=>{const k=norm(raw);const hit=k.length<=4?new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\  const avatar =")+"([^a-z0-9]|$)").test(q):q.includes(k);return s+(hit?(k.includes(" ")?5:k.length>=7?4:3):0)},0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ const q=norm(query);const scores=records.map(r=>({r,score:r.terms.reduce((s,raw)=>{const k=norm(raw);const hit=k.length<=4?new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(q):q.includes(k);return s+(hit?(k.includes(" ")?5:k.length>=7?4:3):0)},0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
  // Explicit specialist terms override general Salesforce match.
  const specific=["agentforce","lwc","apex","power bi","powerbi","dax","moody","sov"].flatMap(term=>q.includes(term)?[term]:[]);
  const forced=specific.map(term=>records.find(r=>r.id===({agentforce:"agentforce",lwc:"lwc",apex:"apex","power bi":"bi",powerbi:"bi",dax:"bi",moody:"moody",sov:"sov"})[term])).filter(Boolean);
@@ -56,12 +65,8 @@
  if(lastId&&/^(and |what about |a |i |moze li |moze |da li |can |how |kako )/.test(q)){const r=records.find(r=>r.id===lastId);if(r)return [r];}
  return [];
 };
-  const avatar = '<span class="lina-chat-avatar" aria-hidden="true"><img src="/assets/lina-sunset-brand.jpg" alt="" width="1536" height="864"></span>';
-  const host = document.createElement('div');
-  host.className = 'lina-chat';
-  host.innerHTML = `<button type="button" id="lina-chat-launcher" aria-label="${t.ask}" aria-haspopup="dialog" aria-expanded="false" aria-controls="lina-chat-panel">${avatar}<span>${t.ask}<small>LinaWorks</small></span><span class="lina-launch-spark" aria-hidden="true">✦</span></button><section id="lina-chat-panel" role="dialog" aria-modal="true" aria-labelledby="lina-chat-title" hidden><header class="lina-chat-header">${avatar}<div><h2 id="lina-chat-title">${t.title}<span aria-hidden="true">✦</span></h2><p>${t.sub}</p></div><button type="button" class="lina-chat-close" aria-label="${t.close}">×</button></header><div class="lina-chat-disclosure"><span></span>${t.badge}</div><div class="lina-chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div><div class="lina-chat-topics"></div><div class="lina-chat-next"><a class="lina-chat-handoff" href="${prefix}/contact">${t.handoff}</a><button type="button" class="lina-chat-reset">${t.clear}</button></div><form class="lina-chat-form"><label for="lina-chat-input">${t.label}</label><div><textarea id="lina-chat-input" rows="2" maxlength="1500" placeholder="${t.placeholder}" required></textarea><button type="submit" aria-label="${t.send}">↑</button></div><p>${t.local} <a href="${prefix}/privacy" class="lina-privacy-link">${hr?'Privatnost':'Privacy'}</a></p></form></section>`;
-  document.body.append(host);
-  const launcher = host.querySelector('#lina-chat-launcher');
+  host.insertAdjacentHTML('beforeend',`<section id="lina-chat-panel" role="dialog" aria-modal="true" aria-labelledby="lina-chat-title" hidden><header class="lina-chat-header">${avatar}<div><h2 id="lina-chat-title">${t.title}<span aria-hidden="true">✦</span></h2><p>${t.sub}</p></div><button type="button" class="lina-chat-close" aria-label="${t.close}">×</button></header><div class="lina-chat-disclosure"><span></span>${t.badge}</div><div class="lina-chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div><div class="lina-chat-topics"></div><div class="lina-chat-next"><a class="lina-chat-handoff" href="${prefix}/contact">${t.handoff}</a><button type="button" class="lina-chat-reset">${t.clear}</button></div><form class="lina-chat-form"><label for="lina-chat-input">${t.label}</label><div><textarea id="lina-chat-input" rows="2" maxlength="1500" placeholder="${t.placeholder}" required></textarea><button type="submit" aria-label="${t.send}">↑</button></div><p>${t.local} <a href="${prefix}/privacy" class="lina-privacy-link">${hr?'Privatnost':'Privacy'}</a></p></form></section>`);
+  launcher.setAttribute('aria-controls','lina-chat-panel');
   const panel = host.querySelector('#lina-chat-panel');
   const close = host.querySelector('.lina-chat-close');
   const log = host.querySelector('.lina-chat-log');
@@ -69,6 +74,7 @@
   const handoff = host.querySelector('.lina-chat-handoff');
   let service = 'other';
   let description = '';let lastId='';
+  let scrollPending=false;
   function message(text, role = 'assistant', href) {
     const row = document.createElement('div');
     row.className = `lina-chat-message ${role}`;
@@ -81,7 +87,7 @@
       const link = document.createElement('a');link.href = href;link.textContent = t.more;row.append(link);
     }
     log.append(row);
-    log.scrollTop = log.scrollHeight;
+    if(!scrollPending){scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;if(!panel.hidden)log.scrollTop=log.scrollHeight;});}
   }
   function reset() {
     service = 'other';description = '';lastId='';input.value = '';log.replaceChildren();
@@ -91,7 +97,6 @@
   }
   function openChat() { panel.hidden = false;launcher.setAttribute('aria-expanded','true');close.focus(); }
   function closeChat() { panel.hidden = true;launcher.setAttribute('aria-expanded','false');launcher.focus(); }
-  launcher.addEventListener('click', () => panel.hidden ? openChat() : closeChat());
   close.addEventListener('click',closeChat);
   panel.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault();closeChat();return; }
@@ -118,6 +123,9 @@
     if (!description) return;
     try {sessionStorage.setItem('linaworks-inquiry',JSON.stringify({description,service,createdAt:Date.now()}));} catch { /* The direct contact route remains available. */ }
   });
-  document.querySelectorAll('[data-lina-open],[data-lina-topic]').forEach(button=>button.addEventListener('click',()=>{openChat();if(button.dataset.linaTopic){const topic=button.dataset.linaTopic;message(topic,'user');respond(topic)}else input.focus()}));
   reset();
+  return {toggle:()=>panel.hidden?openChat():closeChat(),open:topic=>{openChat();if(topic){message(topic,'user');respond(topic)}else input.focus();}};
+  }
+  launcher.addEventListener('click',()=>{(chat ||= initialize()).toggle();});
+  document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-lina-open],[data-lina-topic]');if(!trigger)return;(chat ||= initialize()).open(trigger.dataset.linaTopic);});
 })();

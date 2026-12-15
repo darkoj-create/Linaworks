@@ -84,8 +84,8 @@ header .links a.contact-link{color:#15191e!important}
 [data-paused=true] path:first-child,[data-paused=false] path:last-child{display:none}
 .reel-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:no-preference){
- .reel-window .geo-showcase:not([hidden]) .geo-offer{animation:reel-copy .45s ease-out}
- .reel-window .geo-showcase:not([hidden]) img.geo-earth{animation:reel-photo .65s ease-out}
+ .reel-window.reel-interacted .geo-showcase:not([hidden]) .geo-offer{animation:reel-copy .45s ease-out}
+ .reel-window.reel-interacted .geo-showcase:not([hidden]) img.geo-earth{animation:reel-photo .65s ease-out}
  @keyframes reel-copy{from{opacity:0;transform:translateY(7px)}}
  @keyframes reel-photo{from{opacity:.15;transform:translateX(20px)}}
 }
