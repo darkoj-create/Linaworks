@@ -1,0 +1,94 @@
+name: Compare performance candidate
+on:
+  push:
+    branches: [gtmetrix-performance-validation]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --prefix /tmp/lw-tools @lhci/cli@0.16.0 playwright@1.51.1
+      - name: Start baseline and candidate on identical local servers
+        run: |
+          git worktree add --detach /tmp/lw-base 7a500b9976d9d9a1c8dd541184546f9dbcd41d80
+          cat >/tmp/lw-server.py <<'PY'
+          import http.server, json, os, sys
+          from urllib.parse import urlsplit
+          class Handler(http.server.SimpleHTTPRequestHandler):
+              def do_GET(self):
+                  p=urlsplit(self.path).path
+                  if p=='/api/lina-shield':
+                      data=b'{"state":"unknown"}'
+                      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(data);return
+                  if os.path.isdir(self.translate_path(p)) and os.path.isfile(os.path.join(self.translate_path(p),'index.html')):
+                      self.path=p.rstrip('/')+'/index.html'
+                  elif not os.path.exists(self.translate_path(p)) and os.path.isfile(self.translate_path(p)+'.html'):
+                      self.path=p+'.html'
+                  super().do_GET()
+          os.chdir(sys.argv[1])
+          http.server.ThreadingHTTPServer(('127.0.0.1',int(sys.argv[2])),Handler).serve_forever()
+          PY
+          python3 /tmp/lw-server.py /tmp/lw-base 8090 >/tmp/base.log 2>&1 &
+          python3 /tmp/lw-server.py "$GITHUB_WORKSPACE" 8091 >/tmp/candidate.log 2>&1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8091/hr >/dev/null
+      - name: Verify carousel auto-rotation and chat
+        run: |
+          cat >/tmp/lw-tools/smoke.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
+            const page=await browser.newPage({viewport:{width:1280,height:1000},reducedMotion:'no-preference'});
+            await page.goto('http://127.0.0.1:8091/hr');
+            await page.locator('[data-reel]').scrollIntoViewIfNeeded();
+            await page.mouse.move(0,0);
+            await page.waitForFunction(()=>!document.querySelector('[data-product="bi"]').hidden,{},{timeout:20000});
+            await page.waitForFunction(()=>document.querySelector('[data-product="bi"] img').naturalWidth>0);
+            await page.locator('[data-move="pause"]').click();
+            const before=await page.locator('[data-product]:not([hidden])').getAttribute('data-product');
+            await page.waitForTimeout(7000);
+            const after=await page.locator('[data-product]:not([hidden])').getAttribute('data-product');
+            if(before!==after)throw Error('Pause failed');
+            await page.locator('#lina-chat-launcher').click();
+            await page.locator('#lina-chat-panel').waitFor({state:'visible'});
+            console.log('PASS: automatic carousel, lazy image, pause, chatbot');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/lw-tools/smoke.cjs
+      - name: Compare three mobile and desktop runs per variant
+        run: |
+          for device in mobile desktop; do
+            for variant in base candidate; do
+              port=8090; [ "$variant" = candidate ] && port=8091
+              mkdir -p "/tmp/lw-results/$device-$variant"
+              cd "/tmp/lw-results/$device-$variant"
+              if [ "$device" = desktop ]; then preset='--settings.preset=desktop'; else preset=''; fi
+              /tmp/lw-tools/node_modules/.bin/lhci collect --url="http://127.0.0.1:$port/hr" --numberOfRuns=3 $preset
+            done
+          done
+      - name: Report comparative medians
+        run: |
+          python3 <<'PY'
+          import glob,json,statistics,os
+          lines=['| Device | Version | Performance | TBT ms | LCP ms |','|---|---|---:|---:|---:|']
+          for device in ['mobile','desktop']:
+              for version in ['base','candidate']:
+                  files=glob.glob(f'/tmp/lw-results/{device}-{version}/.lighthouseci/lhr-*.json')
+                  assert len(files)==3,files
+                  reports=[json.load(open(f)) for f in files]
+                  assert all(not r.get('runtimeError') for r in reports)
+                  vals=[round(statistics.median([r['categories']['performance']['score']*100 for r in reports])),round(statistics.median([r['audits']['total-blocking-time']['numericValue'] for r in reports])),round(statistics.median([r['audits']['largest-contentful-paint']['numericValue'] for r in reports]))]
+                  lines.append(f'| {device} | {version} | {vals[0]} | {vals[1]} | {vals[2]} |')
+          print('\n'.join(lines))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('\n'.join(lines)+'\n')
+          PY

@@ -23,7 +23,19 @@
       render(await response.json());
     } catch { render({state:"unknown"}); }
   }
-  refresh();
-  setInterval(refresh, 300000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  // Update evidence when a visitor approaches the badge, not during the initial render.
+  let started=false;
+  function start(){
+    if(started)return;
+    started=true;
+    refresh();
+    setInterval(()=>{if(!document.hidden)refresh();},300000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  }
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}
+    },{rootMargin:"200px"});
+    badges.forEach(badge=>observer.observe(badge));
+  }else start();
 })();

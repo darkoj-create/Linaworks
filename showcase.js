@@ -21,9 +21,17 @@
       timer = setTimeout(() => select(current + 1, false), 6500);
     }
   }
+  function loadSlide(index) {
+    const img=slides[index].querySelector('img[data-src]');
+    if(!img)return;
+    img.loading='eager';
+    img.src=img.dataset.src;
+    delete img.dataset.src;
+  }
   function select(index, manual = true) {
     screen.classList.add('reel-interacted');
     current = (index + slides.length) % slides.length;
+    loadSlide(current);
     slides.forEach((slide, i) => {
       slide.hidden = i !== current;
       choices[i].setAttribute('aria-pressed', String(i === current));
