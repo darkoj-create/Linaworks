@@ -79,3 +79,9 @@ html body.lw-subpage main .tk-hero h1{font-size:clamp(38px,5.1vw,72px);line-heig
 @media(min-width:1000px){.tk-photo{transition:transform .35s ease}.tk-stage:hover .tk-photo{transform:rotateY(-3deg) rotateX(1deg)}}
 @media(max-width:760px){.tk-hero{grid-template-columns:1fr;gap:12px;padding-block:28px 20px}.tk-hero-copy .tk-local{margin-top:14px}.tk-stage{width:100%;max-width:520px;margin:auto;padding-right:9px;padding-bottom:14px}.tk-photo{transform:none;box-shadow:5px 7px 0 #283138,6px 8px 0 #53626b}.tk-photo img{aspect-ratio:16/9}.tk-float-panel{right:0;bottom:0;transform:none;width:min(42%,150px);padding:10px 13px}.tk-float-panel svg{max-width:72px}.tk-workspace,.tk-roi-workspace .growth-calc-grid{grid-template-columns:1fr}.tk-result{position:static}.tk-controls,.tk-result{padding:20px}.tk-question legend{font-size:25px}.tk-option>span{font-size:14px;min-height:60px}.tk-progress-head{margin-bottom:20px}.tk-radar-wrap{max-width:235px}.tk-roi-workspace #roi-fields{gap:16px 10px}.tk-roi-workspace .growth-fields input{font-size:20px}.tk-actions button{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){.tk-photo{transition:none!important}}
+
+/* Automation and AI pilot share the same capacity-value results. */
+.tk-roi-workspace #roi-fields .roi-basis{grid-column:1/-1}
+.tk-roi-workspace #roi-fields label[hidden]{display:none}
+.tk-roi-workspace #roi-fields select{width:100%;min-width:0;min-height:50px;border:1px solid #66737c;border-radius:10px;background:#111a21;color:#f1f5f4;font:inherit;padding:11px}
+.tk-roi-workspace #roi-fields select:focus-visible{outline:2px solid #bde8cf;outline-offset:2px}
