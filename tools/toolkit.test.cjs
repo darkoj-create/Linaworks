@@ -7,3 +7,7 @@ const input={people:3,hours:4,share:60,rate:20,setup:1500,maintenance:50};
 test("ROI preserves capacity calculation",()=>{const r=calculate(input);assert.ok(Math.abs(r.time-31.2)<1e-8);assert.ok(Math.abs(r.net-574)<1e-8);assert.ok(Math.abs(r.year-5388)<1e-8);assert.equal(r.series.length,13);assert.ok(Math.abs(r.series[12]-r.year)<1e-8);});
 test("negative returns and zero cost",()=>{assert.equal(calculate({...input,share:0}).payback,null);assert.equal(calculate({...input,setup:0}).payback,0);});
 test("chart finite and validation",()=>{const g=chart(calculate(input).series);assert.ok(!/NaN|Infinity/.test(g.line));assert.throws(()=>calculate({...input,share:101}));});
+
+const pilot={volume:500,minutes:4,share:60,rate:20,setup:1500,maintenance:50};
+test("AI pilot monthly workload computes net capacity and payback",()=>{const r=calculate(pilot,"monthly");assert.ok(Math.abs(r.time-20)<1e-8);assert.ok(Math.abs(r.net-350)<1e-8);assert.ok(Math.abs(r.payback-1500/350)<1e-8);assert.ok(Math.abs(r.year-2700)<1e-8);assert.ok(Math.abs(r.series[12]-r.year)<1e-8);});
+test("AI pilot validates workload and handles no payback",()=>{assert.equal(calculate({...pilot,volume:0},"monthly").payback,null);assert.throws(()=>calculate({...pilot,minutes:-1},"monthly"));assert.throws(()=>calculate({...pilot,volume:NaN},"monthly"));assert.throws(()=>calculate(input,"unknown"));});
