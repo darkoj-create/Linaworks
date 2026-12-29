@@ -1,0 +1,22 @@
+/* LinaWorks SecureBuild v1 — first-party evidence badge, scoped to four CI checks. */
+.sb-card{box-sizing:border-box;display:grid;gap:.65rem;border:1px solid #4d5d57;border-radius:14px;background:linear-gradient(135deg,#202722,#101513);color:#eff7f2;padding:1rem;max-width:100%;min-width:0;margin:1rem 0;text-align:left;text-decoration:none!important}
+.sb-card a{color:#e5f6ee!important;text-decoration:underline;text-underline-offset:4px}
+.sb-card strong,.sb-card h2{color:#eff7f2!important;margin:0;line-height:1.2}
+.sb-card p{margin:0;color:#c7d5cc;font-size:.88rem;line-height:1.5}
+.sb-card .sb-status{font-weight:700;color:#d0d8d2;font-size:.85rem}
+.sb-card[data-sb-state=verified] .sb-status{color:#aaf4c3}
+.sb-card[data-sb-state=failed] .sb-status,.sb-card[data-sb-state=stale] .sb-status{color:#ffd09a}
+.sb-art{display:block;background-image:url('/assets/securebuild-lina.webp');background-repeat:no-repeat;border-radius:8px;width:100%;max-width:112px;aspect-ratio:410/390;background-size:374.63% auto;background-position:24% 12%;flex:none}
+.sb-card[data-sb-state=verified] .sb-art{max-width:300px;aspect-ratio:620/231;background-size:247.74% auto;background-position:93.9% 41.5%}
+.sb-full{grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;padding:clamp(16px,3vw,28px);gap:clamp(16px,3vw,32px)}
+.sb-full .sb-art{max-width:175px;justify-self:center}
+.sb-full[data-sb-state=verified] .sb-art{max-width:220px;aspect-ratio:760/1000;background-size:202.1% auto;background-position:9.66% 41.7%}
+.sb-copy{display:grid;gap:.45rem;min-width:0}
+.sb-copy ul{padding-left:1.2rem;margin:.2rem 0;color:#d3e0d8;font-size:.9rem;line-height:1.6}
+.sb-card [hidden]{display:none!important}
+.sb-footer{width:fit-content;max-width:100%;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.75rem;padding:.65rem .8rem}
+.sb-footer .sb-art{width:72px}.sb-footer[data-sb-state=verified] .sb-art{width:170px}
+.sb-footer:hover,.sb-footer:focus-visible{border-color:#adf0c5;outline-offset:3px}
+.sb-footer .sb-copy{gap:.15rem}.sb-footer .sb-copy strong{font-size:.88rem}
+.sb-footer .sb-copy p{font-size:.72rem}
+@media(max-width:560px){.sb-full{grid-template-columns:1fr}.sb-full .sb-art{justify-self:start}.sb-footer[data-sb-state=verified] .sb-art{width:110px}}
